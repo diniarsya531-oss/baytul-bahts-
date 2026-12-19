@@ -57,9 +57,9 @@
 <body class="font-sans text-slate-800 antialiased min-h-screen flex flex-col lg:flex-row">
 
   <!-- MOBILE HEADER -->
-  <header class="no-print lg:hidden bg-emeraldDeep text-white px-4 py-3 flex items-center justify-between shadow-md sticky top-0 z-40">
+  <header class="no-print lg:hidden bg-gradient-to-r from-[#0F2F24] via-emeraldDeep to-[#1F5C47] text-white px-4 py-3 flex items-center justify-between shadow-md sticky top-0 z-40">
     <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-lg bg-goldAccent text-emeraldDeep font-serif font-bold flex items-center justify-center">B</div>
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D4AF6A] to-goldAccent text-emeraldDeep font-serif font-bold flex items-center justify-center shadow-sm">B</div>
       <div>
         <div class="font-serif font-bold text-sm leading-tight">Baytul Bahts</div>
         <div class="text-[10px] text-emerald-200 tracking-wider uppercase">Metodologi SRW-12</div>
@@ -71,9 +71,9 @@
   </header>
 
   <!-- SIDEBAR -->
-  <aside id="sidebar" class="no-print hidden lg:flex flex-col w-full lg:w-64 bg-emeraldDeep text-white shrink-0 lg:min-h-screen p-5 z-30 border-r border-emerald-950/20">
+  <aside id="sidebar" class="no-print hidden lg:flex flex-col w-full lg:w-64 bg-gradient-to-b from-[#0D2B20] via-emeraldDeep to-[#235D47] text-white shrink-0 lg:min-h-screen p-5 z-30 border-r border-emerald-950/20 shadow-xl">
     <div class="hidden lg:flex items-center gap-3 pb-5 border-b border-white/10">
-      <div class="w-9 h-9 rounded-xl bg-goldAccent text-white font-serif font-bold text-base flex items-center justify-center">B</div>
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D9B875] to-goldAccent text-white font-serif font-bold text-base flex items-center justify-center shadow-md">B</div>
       <div>
         <h1 class="font-serif font-bold text-base leading-tight tracking-tight">Baytul Bahts</h1>
         <p class="text-[10px] text-emerald-200 tracking-widest uppercase">Metodologi SRW-12</p>
@@ -82,7 +82,7 @@
 
     <!-- Navigasi Tab -->
     <nav class="mt-5 space-y-1 flex-1">
-      <button type="button" data-view="projects" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-white/15 text-white">
+      <button type="button" data-view="projects" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-gradient-to-r from-white/20 to-white/5 text-white shadow-sm">
         <span>📁</span><span>Beranda &amp; Proyek</span>
       </button>
       <button type="button" data-view="workspace" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-white/10">
@@ -112,7 +112,7 @@
           <span id="sidebarProgressText" class="font-semibold text-goldLight">0/12</span>
         </div>
         <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
-          <div id="sidebarProgressBar" class="h-full bg-goldAccent rounded-full transition-all duration-300" style="width: 0%;"></div>
+          <div id="sidebarProgressBar" class="h-full bg-gradient-to-r from-goldAccent to-[#E2C27D] rounded-full transition-all duration-300" style="width: 0%;"></div>
         </div>
       </div>
     </div>
@@ -137,21 +137,14 @@
 
       <!-- VIEW 1: BERANDA & PROYEK -->
       <section id="view-projects" class="view-section space-y-8 max-w-6xl mx-auto">
-        <div class="bg-ivoryCard rounded-2xl p-6 sm:p-8 border border-warmBorder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div class="bg-gradient-to-br from-white via-[#F6FBF8] to-[#E9F3EE] rounded-2xl p-6 sm:p-8 border border-emeraldDeep/15 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div>
             <span class="inline-block text-[11px] uppercase tracking-widest bg-goldLight text-goldAccent px-3 py-1 rounded-full font-semibold mb-3">Tahqīq 'Ilmi &amp; Telaah Kritis</span>
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">Baytul Bahts</h2>
             <p class="text-sm text-slate-600 mt-2 max-w-xl leading-relaxed">Telaah kritis bahan ajar, makalah, dan literatur ilmiah secara terstruktur menggunakan 12 tahap metodologi SRW-12.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="backupJsonBtn" type="button" class="border border-warmBorder bg-white hover:bg-ivoryBg text-slate-700 font-semibold text-xs px-4 py-3 rounded-xl transition-all whitespace-nowrap">
-              💾 Backup (.json)
-            </button>
-            <label class="cursor-pointer border border-warmBorder bg-white hover:bg-ivoryBg text-slate-700 font-semibold text-xs px-4 py-3 rounded-xl transition-all whitespace-nowrap">
-              <span>📂 Impor (.json)</span>
-              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
-            </label>
-            <button id="openNewProjectBtn" type="button" class="bg-emeraldDeep hover:bg-emeraldSoft text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all whitespace-nowrap">
+            <button id="openNewProjectBtn" type="button" class="bg-gradient-to-r from-emeraldDeep to-[#2D6A4F] hover:from-[#163829] hover:to-[#245941] text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-md transition-all whitespace-nowrap">
               + Buat Proyek Baru
             </button>
           </div>
@@ -199,32 +192,20 @@
           <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder">
             <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-warmBorder">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-goldLight font-bold text-xs flex items-center justify-center">AI</div>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldDeep to-[#2D6A4F] text-goldLight font-bold text-xs flex items-center justify-center shadow-sm">AI</div>
                 <div>
                   <h3 class="font-serif font-bold text-base text-emeraldDeep">Asisten Telaah Cerdas (Gemini AI)</h3>
                   <p class="text-xs text-slate-500 mt-0.5">Unggah dokumen atau tempel kutipan di kiri, lalu pilih kartu analisis di bawah.</p>
                 </div>
               </div>
               <div class="flex items-center gap-2 flex-nowrap overflow-x-auto">
-                <label class="cursor-pointer bg-emeraldDeep hover:bg-emeraldSoft text-white text-xs font-semibold px-3.5 py-2 rounded-xl whitespace-nowrap transition-all inline-flex items-center gap-1.5">
+                <label class="cursor-pointer bg-gradient-to-r from-emeraldDeep to-[#2D6A4F] hover:from-[#163829] hover:to-[#245941] text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm whitespace-nowrap transition-all inline-flex items-center gap-1.5">
                   <span>📤 Unggah PDF / .txt / .md</span>
                   <input id="fileUploadInput" type="file" accept=".pdf,.txt,.md" class="hidden" />
                 </label>
                 <button id="clearSourceBtn" type="button" class="border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold px-3.5 py-2 rounded-xl whitespace-nowrap transition-all">
                   🗑️ Hapus
                 </button>
-                <button id="toggleApiKeyBtn" type="button" class="border border-warmBorder text-slate-600 hover:bg-ivoryBg text-xs font-semibold px-3.5 py-2 rounded-xl whitespace-nowrap transition-all">
-                  ⚙️ Pengaturan AI
-                </button>
-              </div>
-            </div>
-
-            <!-- Panel API Key -->
-            <div id="apiKeyPanel" class="hidden mt-5 p-4 rounded-xl bg-ivoryBg border border-warmBorder">
-              <label class="block text-xs font-semibold text-emeraldDeep mb-1.5">API Key Gemini (Disimpan hanya di browser perangkat ini)</label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="geminiApiKeyInput" type="password" placeholder="AIza..." class="flex-1 rounded-xl border border-warmBorder px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
-                <button id="saveApiKeyBtn" type="button" class="bg-emeraldDeep text-white text-xs font-semibold px-4 py-2 rounded-xl hover:bg-emeraldSoft whitespace-nowrap">Simpan Key</button>
               </div>
             </div>
 
@@ -251,7 +232,7 @@
                     <button id="closeAiOutputBtn" type="button" class="hidden text-[11px] font-semibold border border-warmBorder text-slate-500 hover:bg-slate-100 px-2.5 py-1 rounded-full transition-all">Tutup</button>
                   </div>
                 </div>
-                <div id="aiOutputBox" dir="auto" class="flex-1 min-h-[280px] max-h-[400px] overflow-y-auto rounded-xl border border-warmBorder border-l-4 border-l-emeraldDeep bg-aiTint p-5 text-sm leading-relaxed text-slate-700 whitespace-pre-wrap">Hasil analisis AI akan muncul di sini. Pilih salah satu kartu analisis di bawah setelah memasukkan teks sumber.</div>
+                <div id="aiOutputBox" dir="auto" class="flex-1 min-h-[280px] max-h-[400px] overflow-y-auto rounded-xl border border-warmBorder border-l-4 border-l-emeraldDeep bg-gradient-to-br from-[#F4F9F6] to-[#E9F3EE] p-5 text-sm leading-relaxed text-slate-700 whitespace-pre-wrap">Hasil analisis AI akan muncul di sini. Pilih salah satu kartu analisis di bawah setelah memasukkan teks sumber.</div>
               </div>
             </div>
 
@@ -350,7 +331,6 @@
             <button id="printReportBtn" type="button" class="bg-emeraldDeep hover:bg-emeraldSoft text-white text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap">🖨️ Cetak / PDF</button>
             <button id="downloadWordBtn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap">📄 Unduh Word (.doc)</button>
             <button id="downloadMarkdownBtn" type="button" class="border border-warmBorder text-slate-700 hover:bg-ivoryBg text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap">⬇️ Unduh Markdown (.md)</button>
-            <button id="exportBackupJsonBtn" type="button" class="border border-goldAccent/60 bg-goldLight/60 text-emeraldDeep hover:bg-goldLight text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap">💾 Backup (.json)</button>
           </div>
         </div>
         <div id="exportPreview" class="bg-white rounded-2xl p-6 sm:p-10 border border-warmBorder space-y-6"></div>
@@ -1192,26 +1172,9 @@
       document.getElementById('aiQuickExtractGlossaryBtn').classList.remove('hidden');
 
       const fullPrompt = `${prompts[task]}\n\nTEKS SUMBER:\n${text}`;
-      const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
 
       try {
-        // Jika API Key diisi manual di browser (misal saat mode pratinjau lokal), gunakan langsung
-        if (apiKey) {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: fullPrompt }] }]
-            })
-          });
-          const data = await res.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Tidak ada respons teks dari AI.';
-          lastAiText = reply;
-          out.textContent = reply;
-          return;
-        }
-
-        // Default untuk Netlify: panggil serverless function yang aman
+        // Panggil serverless function Netlify yang aman
         const res = await fetch('/.netlify/functions/gemini', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1224,7 +1187,7 @@
         lastAiText = data.reply || 'Tidak ada respons teks dari AI.';
         out.textContent = lastAiText;
       } catch (err) {
-        lastAiText = `[Info Mode Lokal / Server Belum Terhubung]\n\n${err.message}\n\nJika sedang mencoba di file lokal (bukan di Netlify), silakan klik "⚙️ Pengaturan AI" untuk memasukkan API Key sementara.`;
+        lastAiText = `[Info Server Belum Terhubung]\n\n${err.message}`;
         out.textContent = lastAiText;
       }
     }
@@ -1454,24 +1417,6 @@
     document.getElementById('printReportBtn')?.addEventListener('click', () => window.print());
     document.getElementById('downloadMarkdownBtn')?.addEventListener('click', downloadMarkdownReport);
     document.getElementById('downloadWordBtn')?.addEventListener('click', downloadWordReport);
-    document.getElementById('backupJsonBtn')?.addEventListener('click', exportBackupJson);
-    document.getElementById('exportBackupJsonBtn')?.addEventListener('click', exportBackupJson);
-    document.getElementById('importJsonInput')?.addEventListener('change', (e) => {
-      importBackupJson(e.target.files?.[0]);
-      e.target.value = '';
-    });
-
-    // Pengaturan API Key Gemini
-    document.getElementById('toggleApiKeyBtn')?.addEventListener('click', () => {
-      document.getElementById('apiKeyPanel')?.classList.toggle('hidden');
-      document.getElementById('geminiApiKeyInput').value = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
-    });
-    document.getElementById('saveApiKeyBtn')?.addEventListener('click', () => {
-      const val = document.getElementById('geminiApiKeyInput').value.trim();
-      localStorage.setItem(GEMINI_KEY_STORAGE, val);
-      showToast(val ? 'API Key Gemini disimpan di browser' : 'API Key dikosongkan');
-      document.getElementById('apiKeyPanel')?.classList.add('hidden');
-    });
 
     // Inisialisasi
     loadState();
