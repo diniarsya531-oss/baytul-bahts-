@@ -61,6 +61,19 @@
     .ai-formatted li { margin-bottom: 0.3rem; }
     .ai-formatted strong { color: #5E122C; font-weight: 700; }
     .ai-formatted h4 { font-family: 'Merriweather', serif; font-weight: 700; color: #5E122C; margin: 0.75rem 0 0.35rem; font-size: 0.95rem; }
+
+    /* Animasi Shimmer / Skeleton Loading untuk AI */
+    @keyframes aiShimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .ai-shimmer-line {
+      height: 12px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #EEDCE2 25%, #FAF3F5 50%, #EEDCE2 75%);
+      background-size: 800px 100%;
+      animation: aiShimmer 1.6s infinite linear;
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; }
@@ -1424,7 +1437,25 @@
       };
 
       lastAiTask = task;
-      out.textContent = `⏳ Sedang menjalankan ${taskNames[task]}...`;
+      out.innerHTML = `
+        <div class="space-y-4 py-1" aria-busy="true" aria-live="polite">
+          <div class="flex items-center gap-2 text-xs font-semibold text-emeraldDeep">
+            <span class="w-2 h-2 rounded-full bg-goldAccent animate-pulse"></span>
+            <span>Menyusun ${escapeHtml(taskNames[task])}...</span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="ai-shimmer-line w-3/4"></div>
+            <div class="ai-shimmer-line w-full"></div>
+            <div class="ai-shimmer-line w-11/12"></div>
+            <div class="ai-shimmer-line w-4/5"></div>
+          </div>
+          <div class="space-y-2.5 pt-2">
+            <div class="ai-shimmer-line w-2/3"></div>
+            <div class="ai-shimmer-line w-full"></div>
+            <div class="ai-shimmer-line w-5/6"></div>
+          </div>
+        </div>
+      `;
       document.getElementById('closeAiOutputBtn').classList.remove('hidden');
       document.getElementById('aiQuickSaveChecklistBtn').classList.remove('hidden');
       document.getElementById('aiQuickExtractFindingBtn').classList.remove('hidden');
