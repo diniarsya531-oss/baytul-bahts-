@@ -6,10 +6,10 @@
   <title>Baytul Bahts — SRW-12</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans, Merriweather & Amiri (Arab) -->
+  <!-- Google Fonts: Plus Jakarta Sans, Merriweather, Amiri & Noto Naskh Arabic -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Merriweather:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- PDF.js untuk ekstraksi teks PDF di browser -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
@@ -17,19 +17,19 @@
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#1B4332',
-            emeraldSoft: '#2D6A4F',
+            emeraldDeep: '#5E122C',
+            emeraldSoft: '#801B3C',
             goldAccent: '#B48A3E',
             goldLight: '#F6EEDB',
             ivoryBg: '#F8F7F4',
             ivoryCard: '#FFFFFF',
             warmBorder: '#E5E2DC',
-            aiTint: '#F2F7F4'
+            aiTint: '#FAF3F5'
           },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['Merriweather', 'serif'],
-            arabic: ['Amiri', 'serif']
+            sans: ['"Plus Jakarta Sans"', '"Noto Naskh Arabic"', '"Amiri"', 'sans-serif'],
+            serif: ['Merriweather', '"Noto Naskh Arabic"', 'serif'],
+            arabic: ['"Noto Naskh Arabic"', 'Amiri', 'serif']
           }
         }
       }
@@ -42,11 +42,12 @@
     }
     [dir="auto"] {
       unicode-bidi: plaintext;
+      font-family: 'Plus Jakarta Sans', 'Noto Naskh Arabic', 'Amiri', sans-serif;
     }
     .arabic-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.05em;
-      line-height: 1.8;
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      font-size: 1.1em;
+      line-height: 1.9;
     }
     @media print {
       .no-print { display: none !important; }
@@ -57,26 +58,44 @@
 <body class="font-sans text-slate-800 antialiased min-h-screen flex flex-col lg:flex-row">
 
   <!-- MOBILE HEADER -->
-  <header class="no-print lg:hidden bg-gradient-to-r from-[#0F2F24] via-emeraldDeep to-[#1F5C47] text-white px-4 py-3 flex items-center justify-between shadow-md sticky top-0 z-40">
+  <header class="no-print lg:hidden bg-gradient-to-r from-[#2A0815] via-emeraldDeep to-[#801B3C] text-white px-4 py-3 flex items-center justify-between shadow-md sticky top-0 z-40">
     <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D4AF6A] to-goldAccent text-emeraldDeep font-serif font-bold flex items-center justify-center shadow-sm">B</div>
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D4AF6A] to-goldAccent text-emeraldDeep flex items-center justify-center shadow-sm">
+        <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </div>
       <div>
         <div class="font-serif font-bold text-sm leading-tight">Baytul Bahts</div>
-        <div class="text-[10px] text-emerald-200 tracking-wider uppercase">Metodologi SRW-12</div>
+        <div class="text-[10px] text-rose-200 tracking-wider uppercase">Metodologi SRW-12</div>
       </div>
     </div>
-    <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
+    <div class="flex items-center gap-2">
+      <span class="inline-flex items-center gap-1 text-[10px] font-semibold bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 px-2 py-1 rounded-full">
+        <svg class="w-3 h-3 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+        Auto-save
+      </span>
+      <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
   </header>
 
   <!-- SIDEBAR -->
-  <aside id="sidebar" class="no-print hidden lg:flex flex-col w-full lg:w-64 bg-gradient-to-b from-[#0D2B20] via-emeraldDeep to-[#235D47] text-white shrink-0 lg:min-h-screen p-5 z-30 border-r border-emerald-950/20 shadow-xl">
+  <aside id="sidebar" class="no-print hidden lg:flex flex-col w-full lg:w-64 bg-gradient-to-b from-[#2A0815] via-emeraldDeep to-[#801B3C] text-white shrink-0 lg:min-h-screen p-5 z-30 border-r border-rose-950/30 shadow-xl">
     <div class="hidden lg:flex items-center gap-3 pb-5 border-b border-white/10">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D9B875] to-goldAccent text-white font-serif font-bold text-base flex items-center justify-center shadow-md">B</div>
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D9B875] to-goldAccent text-white flex items-center justify-center shadow-md">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </div>
       <div>
         <h1 class="font-serif font-bold text-base leading-tight tracking-tight">Baytul Bahts</h1>
-        <p class="text-[10px] text-emerald-200 tracking-widest uppercase">Metodologi SRW-12</p>
+        <p class="text-[10px] text-rose-200 tracking-widest uppercase">Metodologi SRW-12</p>
       </div>
     </div>
 
@@ -85,19 +104,19 @@
       <button type="button" data-view="projects" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-gradient-to-r from-white/20 to-white/5 text-white shadow-sm">
         <span>📁</span><span>Beranda &amp; Proyek</span>
       </button>
-      <button type="button" data-view="workspace" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-white/10">
+      <button type="button" data-view="workspace" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>📝</span><span>Ruang Telaah SRW-12</span>
       </button>
-      <button type="button" data-view="findings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-white/10">
+      <button type="button" data-view="findings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>⚠️</span><span>Kompendium Temuan</span>
       </button>
-      <button type="button" data-view="glossary" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-white/10">
+      <button type="button" data-view="glossary" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>📖</span><span>Glosarium Analitis</span>
       </button>
-      <button type="button" data-view="references" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-white/10">
+      <button type="button" data-view="references" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>📚</span><span>Daftar Pustaka</span>
       </button>
-      <button type="button" data-view="export" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-white/10">
+      <button type="button" data-view="export" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>📤</span><span>Ekspor Laporan</span>
       </button>
     </nav>
@@ -107,7 +126,7 @@
       <div class="text-[10px] uppercase tracking-wider text-goldLight font-semibold">Proyek Aktif</div>
       <div id="sidebarProjectTitle" class="font-serif text-sm font-bold text-white mt-1 line-clamp-2">-</div>
       <div class="mt-3">
-        <div class="flex items-center justify-between text-[11px] text-emerald-200 mb-1.5">
+        <div class="flex items-center justify-between text-[11px] text-rose-200 mb-1.5">
           <span>Kemajuan SRW-12</span>
           <span id="sidebarProgressText" class="font-semibold text-goldLight">0/12</span>
         </div>
@@ -127,9 +146,12 @@
         <input id="reviewerNameInput" type="text" value="Penelaah Utama" aria-label="Nama Penelaah Aktif" class="bg-transparent border-b border-transparent hover:border-warmBorder focus:border-emeraldDeep focus:outline-none font-semibold text-emeraldDeep w-36 text-right px-1 py-0.5 transition-colors" />
       </div>
       <span class="h-4 w-px bg-warmBorder"></span>
-      <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-        <span>Tersimpan</span>
+      <div id="headerAutoSaveBadge" title="Seluruh perubahan otomatis tersimpan di LocalStorage perangkat ini" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900 bg-emerald-100 border border-emerald-400 px-3 py-1 rounded-full shadow-sm">
+        <svg class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+          <path d="m9 15 2 2 4-4"/>
+        </svg>
+        <span id="headerAutoSaveText">Tersimpan otomatis</span>
       </div>
     </div>
 
@@ -137,14 +159,14 @@
 
       <!-- VIEW 1: BERANDA & PROYEK -->
       <section id="view-projects" class="view-section space-y-8 max-w-6xl mx-auto">
-        <div class="bg-gradient-to-br from-white via-[#F6FBF8] to-[#E9F3EE] rounded-2xl p-6 sm:p-8 border border-emeraldDeep/15 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div class="bg-gradient-to-br from-white via-[#FCF7F8] to-[#F5E8EC] rounded-2xl p-6 sm:p-8 border border-emeraldDeep/15 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div>
             <span class="inline-block text-[11px] uppercase tracking-widest bg-goldLight text-goldAccent px-3 py-1 rounded-full font-semibold mb-3">Tahqīq 'Ilmi &amp; Telaah Kritis</span>
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">Baytul Bahts</h2>
             <p class="text-sm text-slate-600 mt-2 max-w-xl leading-relaxed">Telaah kritis bahan ajar, makalah, dan literatur ilmiah secara terstruktur menggunakan 12 tahap metodologi SRW-12.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="openNewProjectBtn" type="button" class="bg-gradient-to-r from-emeraldDeep to-[#2D6A4F] hover:from-[#163829] hover:to-[#245941] text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-md transition-all whitespace-nowrap">
+            <button id="openNewProjectBtn" type="button" class="bg-gradient-to-r from-emeraldDeep to-[#801B3C] hover:from-[#4A0E23] hover:to-[#6E1633] text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-md transition-all whitespace-nowrap">
               + Buat Proyek Baru
             </button>
           </div>
@@ -192,14 +214,14 @@
           <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder">
             <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-warmBorder">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldDeep to-[#2D6A4F] text-goldLight font-bold text-xs flex items-center justify-center shadow-sm">AI</div>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldDeep to-[#801B3C] text-goldLight font-bold text-xs flex items-center justify-center shadow-sm">AI</div>
                 <div>
                   <h3 class="font-serif font-bold text-base text-emeraldDeep">Asisten Telaah Cerdas (Gemini AI)</h3>
                   <p class="text-xs text-slate-500 mt-0.5">Unggah dokumen atau tempel kutipan di kiri, lalu pilih kartu analisis di bawah.</p>
                 </div>
               </div>
               <div class="flex items-center gap-2 flex-nowrap overflow-x-auto">
-                <label class="cursor-pointer bg-gradient-to-r from-emeraldDeep to-[#2D6A4F] hover:from-[#163829] hover:to-[#245941] text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm whitespace-nowrap transition-all inline-flex items-center gap-1.5">
+                <label class="cursor-pointer bg-gradient-to-r from-emeraldDeep to-[#801B3C] hover:from-[#4A0E23] hover:to-[#6E1633] text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm whitespace-nowrap transition-all inline-flex items-center gap-1.5">
                   <span>📤 Unggah PDF / .txt / .md</span>
                   <input id="fileUploadInput" type="file" accept=".pdf,.txt,.md" class="hidden" />
                 </label>
@@ -227,12 +249,13 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Hasil Analisis Sistem</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
+                    <button id="aiQuickSaveChecklistBtn" type="button" class="hidden text-[11px] font-semibold bg-emeraldDeep hover:bg-emeraldSoft text-white px-2.5 py-1 rounded-full transition-all">+ Simpan ke Checklist</button>
                     <button id="aiQuickExtractFindingBtn" type="button" class="hidden text-[11px] font-semibold bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded-full transition-all">+ Ekstrak ke Temuan</button>
                     <button id="aiQuickExtractGlossaryBtn" type="button" class="hidden text-[11px] font-semibold bg-emeraldSoft hover:bg-emeraldDeep text-white px-2.5 py-1 rounded-full transition-all">+ Simpan ke Glosarium</button>
                     <button id="closeAiOutputBtn" type="button" class="hidden text-[11px] font-semibold border border-warmBorder text-slate-500 hover:bg-slate-100 px-2.5 py-1 rounded-full transition-all">Tutup</button>
                   </div>
                 </div>
-                <div id="aiOutputBox" dir="auto" class="flex-1 min-h-[280px] max-h-[400px] overflow-y-auto rounded-xl border border-warmBorder border-l-4 border-l-emeraldDeep bg-gradient-to-br from-[#F4F9F6] to-[#E9F3EE] p-5 text-sm leading-relaxed text-slate-700 whitespace-pre-wrap">Hasil analisis AI akan muncul di sini. Pilih salah satu kartu analisis di bawah setelah memasukkan teks sumber.</div>
+                <div id="aiOutputBox" dir="auto" class="flex-1 min-h-[280px] max-h-[400px] overflow-y-auto rounded-xl border border-warmBorder border-l-4 border-l-emeraldDeep bg-gradient-to-br from-[#FCF7F8] to-[#F5E8EC] p-5 text-sm leading-relaxed text-slate-700 whitespace-pre-wrap">Hasil analisis AI akan muncul di sini. Pilih salah satu kartu analisis di bawah setelah memasukkan teks sumber.</div>
               </div>
             </div>
 
@@ -244,7 +267,7 @@
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-goldLight text-goldAccent group-hover:bg-white/20 group-hover:text-goldLight">Tahap 05</span>
                 </div>
                 <div class="font-semibold text-xs text-emeraldDeep group-hover:text-white">Struktur &amp; Konteks</div>
-                <div class="text-[11px] text-slate-500 group-hover:text-emerald-100 mt-0.5">Tema &amp; alur argumen</div>
+                <div class="text-[11px] text-slate-500 group-hover:text-rose-100 mt-0.5">Tema &amp; alur argumen</div>
               </button>
               <button type="button" data-task="glossary" class="ai-action-btn group text-left p-4 rounded-xl border border-warmBorder bg-ivoryBg hover:bg-emeraldDeep hover:border-emeraldDeep transition-all">
                 <div class="flex items-center justify-between mb-1.5">
@@ -252,7 +275,7 @@
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-goldLight text-goldAccent group-hover:bg-white/20 group-hover:text-goldLight">Tahap 06</span>
                 </div>
                 <div class="font-semibold text-xs text-emeraldDeep group-hover:text-white">Glosarium Analitis</div>
-                <div class="text-[11px] text-slate-500 group-hover:text-emerald-100 mt-0.5">Makna vs definisi baku</div>
+                <div class="text-[11px] text-slate-500 group-hover:text-rose-100 mt-0.5">Makna vs definisi baku</div>
               </button>
               <button type="button" data-task="critical" class="ai-action-btn group text-left p-4 rounded-xl border border-warmBorder bg-ivoryBg hover:bg-emeraldDeep hover:border-emeraldDeep transition-all">
                 <div class="flex items-center justify-between mb-1.5">
@@ -260,7 +283,7 @@
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-goldLight text-goldAccent group-hover:bg-white/20 group-hover:text-goldLight">Tahap 07</span>
                 </div>
                 <div class="font-semibold text-xs text-emeraldDeep group-hover:text-white">Temuan Kritis &amp; Ejaan</div>
-                <div class="text-[11px] text-slate-500 group-hover:text-emerald-100 mt-0.5">Koreksi konsep &amp; typo</div>
+                <div class="text-[11px] text-slate-500 group-hover:text-rose-100 mt-0.5">Koreksi konsep &amp; typo</div>
               </button>
               <button type="button" data-task="compare" class="ai-action-btn group text-left p-4 rounded-xl border border-warmBorder bg-ivoryBg hover:bg-emeraldDeep hover:border-emeraldDeep transition-all">
                 <div class="flex items-center justify-between mb-1.5">
@@ -268,7 +291,7 @@
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-goldLight text-goldAccent group-hover:bg-white/20 group-hover:text-goldLight">Tahap 08–09</span>
                 </div>
                 <div class="font-semibold text-xs text-emeraldDeep group-hover:text-white">Rujukan Pembanding</div>
-                <div class="text-[11px] text-slate-500 group-hover:text-emerald-100 mt-0.5">Literatur lintas kalangan</div>
+                <div class="text-[11px] text-slate-500 group-hover:text-rose-100 mt-0.5">Literatur lintas kalangan</div>
               </button>
             </div>
             <div id="aiSaveStageBar" class="hidden mt-3 flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-warmBorder"></div>
@@ -280,7 +303,7 @@
       </section>
 
       <!-- VIEW 3: KOMPENDIUM TEMUAN -->
-      <section id="view-findings" class="view-section hidden space-y-8 max-w-6xl mx-auto">
+      <section id="view-findings" class="view-section hidden space-y-6 max-w-6xl mx-auto">
         <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep">Kompendium Temuan Kritis</h2>
@@ -288,17 +311,36 @@
           </div>
           <button id="openNewFindingBtn" type="button" class="bg-emeraldDeep hover:bg-emeraldSoft text-white text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap">+ Tambah Temuan</button>
         </div>
+        <!-- Filter & Pencarian Temuan -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="findingsSearchInput" type="search" placeholder="Cari lokasi, kekeliruan, pelurusan, atau rujukan..." class="flex-1 rounded-xl border border-warmBorder bg-white px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+          <select id="findingsStatusFilter" class="rounded-xl border border-warmBorder bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emeraldDeep">
+            <option value="">Semua Status</option>
+            <option value="Sementara">Sementara</option>
+            <option value="Terverifikasi">Terverifikasi</option>
+            <option value="Ditolak">Ditolak</option>
+          </select>
+        </div>
         <div id="findingsContainer" class="bg-ivoryCard rounded-2xl border border-warmBorder overflow-hidden"></div>
       </section>
 
       <!-- VIEW 4: GLOSARIUM ANALITIS -->
-      <section id="view-glossary" class="view-section hidden space-y-8 max-w-6xl mx-auto">
+      <section id="view-glossary" class="view-section hidden space-y-6 max-w-6xl mx-auto">
         <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep">Glosarium Analitis</h2>
             <p class="text-xs text-slate-500 mt-1">Perbandingan makna kontekstual dalam bacaan dan definisi teknis baku.</p>
           </div>
           <button id="openNewGlossaryBtn" type="button" class="bg-emeraldDeep hover:bg-emeraldSoft text-white text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap">+ Tambah Istilah</button>
+        </div>
+        <!-- Filter & Pencarian Glosarium -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="glossarySearchInput" type="search" placeholder="Cari istilah, makna kontekstual, atau definisi teknis..." class="flex-1 rounded-xl border border-warmBorder bg-white px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+          <select id="glossaryStatusFilter" class="rounded-xl border border-warmBorder bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emeraldDeep">
+            <option value="">Semua Status</option>
+            <option value="Sementara">Sementara</option>
+            <option value="Terverifikasi">Terverifikasi</option>
+          </select>
         </div>
         <div id="glossaryContainer" class="bg-ivoryCard rounded-2xl border border-warmBorder overflow-hidden"></div>
       </section>
@@ -321,11 +363,33 @@
       </section>
 
       <!-- VIEW 6: EKSPOR LAPORAN -->
-      <section id="view-export" class="view-section hidden space-y-8 max-w-6xl mx-auto">
+      <section id="view-export" class="view-section hidden space-y-6 max-w-6xl mx-auto">
+        <!-- Banner Status Auto-save LocalStorage -->
+        <div class="no-print bg-emerald-50 border border-emerald-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+                <path d="m9 15 2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-emerald-950">Auto-save Aktif — Tersimpan di Perangkat (LocalStorage)</div>
+              <p class="text-[11px] text-emerald-800 mt-0.5 leading-relaxed">
+                Semua perubahan proyek tersimpan otomatis di browser ini. Unduh laporan akhir dalam format <strong>PDF</strong>, <strong>Word (.doc)</strong>, atau <strong>Markdown (.md)</strong> sebagai arsip permanen sebelum membersihkan data browser.
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-400 px-3 py-1 rounded-full shrink-0 self-start sm:self-center">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            Aktif
+          </span>
+        </div>
+
         <div class="no-print bg-ivoryCard rounded-2xl p-6 border border-warmBorder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep">Ekspor Laporan Akhir</h2>
-            <p class="text-xs text-slate-500 mt-1">Unduh laporan telaah dalam format PDF (Cetak), Word (.doc), Markdown (.md), atau Backup Data (.json).</p>
+            <p class="text-xs text-slate-500 mt-1">Unduh laporan telaah dalam format PDF (Cetak), Word (.doc), atau Markdown (.md).</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="printReportBtn" type="button" class="bg-emeraldDeep hover:bg-emeraldSoft text-white text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap">🖨️ Cetak / PDF</button>
@@ -371,8 +435,9 @@
   <!-- MODAL: TAMBAH TEMUAN KRITIS -->
   <div id="newFindingModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-goldAccent/30 max-h-[90vh] overflow-y-auto">
-      <h3 class="font-serif text-xl font-bold text-emeraldDeep">Tambah Temuan Kritis</h3>
+      <h3 id="findingModalTitle" class="font-serif text-xl font-bold text-emeraldDeep">Tambah Temuan Kritis</h3>
       <form id="newFindingForm" class="mt-4 space-y-3">
+        <input type="hidden" id="fEditId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi (Bab / Hlm / Ayat)</label>
@@ -420,8 +485,9 @@
   <!-- MODAL: TAMBAH GLOSARIUM -->
   <div id="newGlossaryModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-goldAccent/30">
-      <h3 class="font-serif text-xl font-bold text-emeraldDeep">Tambah Istilah Glosarium</h3>
+      <h3 id="glossaryModalTitle" class="font-serif text-xl font-bold text-emeraldDeep">Tambah Istilah Glosarium</h3>
       <form id="newGlossaryForm" class="mt-4 space-y-3">
+        <input type="hidden" id="gEditId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Istilah</label>
@@ -609,10 +675,23 @@
     }
 
     function statusBadgeClass(status) {
-      if (status === 'Terverifikasi' || status === 'Disetujui') return 'bg-[#D1FAE5] text-[#065F46]';
-      if (status === 'Ditolak') return 'bg-rose-100 text-rose-800';
-      if (status === 'Draf') return 'bg-slate-100 text-slate-700';
-      return 'bg-[#FEF3C7] text-[#92400E]';
+      if (status === 'Terverifikasi' || status === 'Disetujui') {
+        return 'bg-emerald-100 text-emerald-950 border-emerald-500';
+      }
+      if (status === 'Ditolak') {
+        return 'bg-[#FBE9E7] text-[#7F1D1D] border-[#C62828]';
+      }
+      if (status === 'Draf') {
+        return 'bg-slate-100 text-slate-800 border-slate-400';
+      }
+      return 'bg-amber-100 text-amber-950 border-amber-500';
+    }
+
+    function statusBadgeIcon(status) {
+      if (status === 'Terverifikasi' || status === 'Disetujui') return '✓';
+      if (status === 'Ditolak') return '✕';
+      if (status === 'Draf') return '○';
+      return '▲';
     }
 
     function showToast(msg) {
@@ -712,8 +791,8 @@
             <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
               <span class="text-xs text-slate-500">${(p.findings || []).length} temuan • ${(p.glossary || []).length} istilah</span>
               <div class="flex items-center gap-2">
-                ${projects.length > 1 ? `<button type="button" data-del-proj="${p.id}" class="del-proj-btn text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg">Hapus</button>` : ''}
-                <button type="button" data-open-proj="${p.id}" class="open-proj-btn bg-emeraldDeep hover:bg-emeraldSoft text-white text-xs font-semibold px-4 py-2 rounded-xl">Buka Ruang Telaah</button>
+                <button type="button" data-open-proj="${p.id}" class="open-proj-btn bg-emeraldDeep hover:bg-emeraldSoft text-white text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-all">Buka</button>
+                <button type="button" data-del-proj="${p.id}" class="del-proj-btn border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold px-3 py-1.5 rounded-xl transition-all">Hapus</button>
               </div>
             </div>
           </article>
@@ -758,10 +837,10 @@
           <div class="bg-ivoryCard rounded-2xl p-4 border border-goldAccent/25 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="flex items-start gap-3">
-                <span class="shrink-0 w-9 h-9 rounded-xl bg-emeraldDeep text-goldLight font-bold text-xs flex items-center justify-center">${st.code}</span>
+                <div class="w-8 h-8 rounded-xl bg-emeraldDeep text-goldLight font-bold text-xs flex items-center justify-center shrink-0">${st.code}</div>
                 <div>
-                  <h4 class="font-serif font-bold text-sm text-emeraldDeep">${st.title}</h4>
-                  <p class="text-xs text-slate-500">${st.desc}</p>
+                  <div class="font-serif font-bold text-sm text-emeraldDeep">${st.title}</div>
+                  <div class="text-xs text-slate-500">${st.desc}</div>
                 </div>
               </div>
               <select data-stage-status="${st.id}" class="stage-status-select rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold bg-white shrink-0">
@@ -801,9 +880,16 @@
     function renderFindings() {
       const p = getActiveProject();
       const box = document.getElementById('findingsContainer');
-      const items = p?.findings || [];
+      const allItems = p?.findings || [];
+      const query = (document.getElementById('findingsSearchInput')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('findingsStatusFilter')?.value || '';
+      const items = allItems.filter(f => {
+        const matchStatus = !statusFilter || f.status === statusFilter;
+        const matchQuery = !query || [f.location, f.issue, f.correction, f.reference, f.reviewer].some(v => String(v || '').toLowerCase().includes(query));
+        return matchStatus && matchQuery;
+      });
 
-      if (!p || items.length === 0) {
+      if (!p || allItems.length === 0) {
         box.innerHTML = `
           <div class="p-10 text-center">
             <div class="text-4xl mb-3">🔍</div>
@@ -815,7 +901,12 @@
             </div>
           </div>`;
         document.getElementById('ctaFindingsAi')?.addEventListener('click', () => switchView('workspace'));
-        document.getElementById('ctaFindingsAdd')?.addEventListener('click', openFindingModal);
+        document.getElementById('ctaFindingsAdd')?.addEventListener('click', () => openFindingModal(''));
+        return;
+      }
+
+      if (items.length === 0) {
+        box.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">Tidak ada temuan kritis yang cocok dengan pencarian atau filter status.</div>`;
         return;
       }
 
@@ -845,11 +936,17 @@
                       </div>
                     </td>
                     <td class="px-4 py-3.5">
-                      <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusBadgeClass(f.status)}">${escapeHtml(f.status)}</span>
+                      <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${statusBadgeClass(f.status)}">
+                        <span aria-hidden="true">${statusBadgeIcon(f.status)}</span>
+                        <span>${escapeHtml(f.status)}</span>
+                      </span>
                       <div class="text-[11px] text-slate-500 mt-1">Oleh: ${escapeHtml(f.reviewer || '-')}</div>
                     </td>
                     <td class="px-4 py-3.5 text-center">
-                      <button type="button" data-del-finding="${f.id}" class="del-finding-btn text-xs text-rose-600 hover:text-rose-800 font-medium">Hapus</button>
+                      <div class="inline-flex items-center gap-2">
+                        <button type="button" data-edit-finding="${f.id}" class="edit-finding-btn text-xs text-emeraldDeep hover:underline font-semibold">Edit</button>
+                        <button type="button" data-del-finding="${f.id}" class="del-finding-btn text-xs text-rose-600 hover:text-rose-800 font-medium">Hapus</button>
+                      </div>
                     </td>
                   </tr>
                   ${isOpen ? `
@@ -867,11 +964,20 @@
 
       box.querySelectorAll('.expand-finding-row').forEach(row => {
         row.addEventListener('click', (e) => {
-          if (e.target.closest('.del-finding-btn')) return;
+          if (e.target.closest('.del-finding-btn') || e.target.closest('.edit-finding-btn')) return;
           const id = row.dataset.expandFinding;
           if (expandedFindingIds.has(id)) expandedFindingIds.delete(id);
           else expandedFindingIds.add(id);
           renderFindings();
+        });
+      });
+
+      box.querySelectorAll('.edit-finding-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const item = p.findings.find(f => f.id === btn.dataset.editFinding);
+          if (!item) return;
+          openFindingModal(item.issue, item.correction, item.reference, item.location, item);
         });
       });
 
@@ -889,9 +995,16 @@
     function renderGlossary() {
       const p = getActiveProject();
       const box = document.getElementById('glossaryContainer');
-      const items = p?.glossary || [];
+      const allItems = p?.glossary || [];
+      const query = (document.getElementById('glossarySearchInput')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('glossaryStatusFilter')?.value || '';
+      const items = allItems.filter(g => {
+        const matchStatus = !statusFilter || g.status === statusFilter;
+        const matchQuery = !query || [g.term, g.context, g.technical, g.reviewer].some(v => String(v || '').toLowerCase().includes(query));
+        return matchStatus && matchQuery;
+      });
 
-      if (!p || items.length === 0) {
+      if (!p || allItems.length === 0) {
         box.innerHTML = `
           <div class="p-10 text-center">
             <div class="text-4xl mb-3">📖</div>
@@ -903,7 +1016,12 @@
             </div>
           </div>`;
         document.getElementById('ctaGlossAi')?.addEventListener('click', () => switchView('workspace'));
-        document.getElementById('ctaGlossAdd')?.addEventListener('click', () => document.getElementById('newGlossaryModal').classList.remove('hidden'));
+        document.getElementById('ctaGlossAdd')?.addEventListener('click', () => openGlossaryModal(null));
+        return;
+      }
+
+      if (items.length === 0) {
+        box.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">Tidak ada istilah glosarium yang cocok dengan pencarian atau filter status.</div>`;
         return;
       }
 
@@ -926,11 +1044,18 @@
                   <td class="px-4 py-3.5 text-slate-700" dir="auto">${escapeHtml(g.context)}</td>
                   <td class="px-4 py-3.5 text-slate-700" dir="auto">${escapeHtml(g.technical)}</td>
                   <td class="px-4 py-3.5">
-                    <button type="button" data-toggle-glossary-status="${g.id}" title="Klik untuk ubah status" class="toggle-glossary-status-btn inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border cursor-pointer transition-all hover:opacity-80 ${statusBadgeClass(g.status)}">${escapeHtml(g.status)} ↻</button>
+                    <button type="button" data-toggle-glossary-status="${g.id}" title="Klik untuk ubah status" class="toggle-glossary-status-btn inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border cursor-pointer transition-all hover:opacity-85 ${statusBadgeClass(g.status)}">
+                      <span aria-hidden="true">${statusBadgeIcon(g.status)}</span>
+                      <span>${escapeHtml(g.status)}</span>
+                      <span aria-hidden="true">↻</span>
+                    </button>
                     <div class="text-[11px] text-slate-500 mt-1">Oleh: ${escapeHtml(g.reviewer || 'Penelaah')}</div>
                   </td>
                   <td class="px-4 py-3.5 text-center">
-                    <button type="button" data-del-glossary="${g.id}" class="del-glossary-btn text-xs text-rose-600 hover:text-rose-800 font-medium">Hapus</button>
+                    <div class="inline-flex items-center gap-2">
+                      <button type="button" data-edit-glossary="${g.id}" class="edit-glossary-btn text-xs text-emeraldDeep hover:underline font-semibold">Edit</button>
+                      <button type="button" data-del-glossary="${g.id}" class="del-glossary-btn text-xs text-rose-600 hover:text-rose-800 font-medium">Hapus</button>
+                    </div>
                   </td>
                 </tr>
               `).join('')}
@@ -945,7 +1070,15 @@
           item.status = item.status === 'Terverifikasi' ? 'Sementara' : 'Terverifikasi';
           saveState();
           renderGlossary();
-          showToast(`Status "${item.term}" diubah ke ${item.status}`);
+          showToast(`Status istilah diubah ke ${item.status}`);
+        });
+      });
+
+      box.querySelectorAll('.edit-glossary-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = p.glossary.find(g => g.id === btn.dataset.editGlossary);
+          if (!item) return;
+          openGlossaryModal(item);
         });
       });
 
@@ -1017,6 +1150,10 @@
         box.innerHTML = `<p class="text-sm text-slate-500">Pilih atau buat proyek terlebih dahulu untuk melihat pratinjau laporan.</p>`;
         return;
       }
+      const filledStages = SRW12_STAGES.filter(st => {
+        const d = p.stages && p.stages[st.id];
+        return d && (String(d.note || '').trim() !== '' || d.status === 'Terverifikasi');
+      });
       box.innerHTML = `
         <div class="border-b-2 border-emeraldDeep pb-4">
           <div class="text-xs uppercase tracking-widest text-goldAccent font-bold">Laporan Telaah Kritis SRW-12</div>
@@ -1024,7 +1161,21 @@
           <p class="text-xs text-slate-600 mt-1">Sumber: ${escapeHtml(p.source || '-')} • Penelaah: ${escapeHtml(getReviewerName())}</p>
         </div>
         <div>
-          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">I. Kompendium Temuan Kritis (${(p.findings || []).length})</h4>
+          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">I. Ringkasan Checklist SRW-12 (${filledStages.length}/12 Terisi)</h4>
+          <div class="space-y-2 text-xs">
+            ${filledStages.length === 0 ? '<p class="text-slate-500">Belum ada catatan pada Checklist 12 Tahap.</p>' : filledStages.map(st => {
+              const d = p.stages[st.id];
+              return `
+                <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
+                  <div class="font-semibold text-emeraldDeep">Tahap ${st.code}: ${escapeHtml(st.title)} [${escapeHtml(d.status || 'Draf')}]</div>
+                  <div class="mt-1 whitespace-pre-wrap" dir="auto">${escapeHtml(d.note || '-')}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        <div>
+          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">II. Kompendium Temuan Kritis (${(p.findings || []).length})</h4>
           <div class="space-y-3 text-xs">
             ${(p.findings || []).length === 0 ? '<p class="text-slate-500">Belum ada temuan kritis tercatat.</p>' : (p.findings || []).map((f, i) => `
               <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
@@ -1037,10 +1188,25 @@
           </div>
         </div>
         <div>
-          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">II. Glosarium Analitis (${(p.glossary || []).length})</h4>
+          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">III. Glosarium Analitis (${(p.glossary || []).length})</h4>
           <div class="space-y-2 text-xs">
-            ${(p.glossary || []).length === 0 ? '<p class="text-slate-500">Belum ada entri glosarium.</p>' : (p.glossary || []).map(g => `
-              <div dir="auto"><strong>${escapeHtml(g.term)}</strong>: ${escapeHtml(g.context)} <span class="text-slate-500">(Teknis: ${escapeHtml(g.technical)})</span></div>
+            ${(p.glossary || []).length === 0 ? '<p class="text-slate-500">Belum ada entri glosarium tercatat.</p>' : (p.glossary || []).map((g, i) => `
+              <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
+                <div class="font-semibold text-emeraldDeep" dir="auto">${i + 1}. ${escapeHtml(g.term)} [${escapeHtml(g.status || 'Sementara')}]</div>
+                <div class="mt-1" dir="auto"><strong>Makna Kontekstual:</strong> ${escapeHtml(g.context || '-')}</div>
+                <div class="mt-1" dir="auto"><strong>Definisi Teknis:</strong> ${escapeHtml(g.technical || '-')}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div>
+          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">IV. Daftar Pustaka (${(p.references || []).length})</h4>
+          <div class="space-y-2 text-xs">
+            ${(p.references || []).length === 0 ? '<p class="text-slate-500">Belum ada daftar pustaka tercatat.</p>' : (p.references || []).map((r, i) => `
+              <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
+                <div class="font-semibold text-emeraldDeep" dir="auto">${i + 1}. ${escapeHtml(r.title)}</div>
+                <div class="mt-0.5 text-slate-600">${escapeHtml(r.author || '-')} ${r.year ? `(${escapeHtml(r.year)})` : ''}</div>
+              </div>
             `).join('')}
           </div>
         </div>
@@ -1057,6 +1223,29 @@
       renderExportPreview();
     }
 
+    function openFindingModal(prefillIssue = '', prefillCorrection = '', prefillReference = '', prefillLocation = '', existingItem = null) {
+      populateRefDropdown();
+      document.getElementById('findingModalTitle').textContent = existingItem ? 'Edit Temuan Kritis' : 'Tambah Temuan Kritis';
+      document.getElementById('fEditId').value = existingItem ? existingItem.id : '';
+      document.getElementById('fLocation').value = existingItem ? (existingItem.location || '') : (prefillLocation || '');
+      document.getElementById('fIssue').value = existingItem ? (existingItem.issue || '') : (prefillIssue || '');
+      document.getElementById('fCorrection').value = existingItem ? (existingItem.correction || '') : (prefillCorrection || '');
+      document.getElementById('fReference').value = existingItem ? (existingItem.reference || '') : (prefillReference || '');
+      document.getElementById('fStatus').value = existingItem ? (existingItem.status || 'Sementara') : 'Sementara';
+      document.getElementById('fSaveRefCheck').checked = false;
+      document.getElementById('newFindingModal').classList.remove('hidden');
+    }
+
+    function openGlossaryModal(existingItem = null) {
+      document.getElementById('glossaryModalTitle').textContent = existingItem ? 'Edit Istilah Glosarium' : 'Tambah Istilah Glosarium';
+      document.getElementById('gEditId').value = existingItem ? existingItem.id : '';
+      document.getElementById('gTerm').value = existingItem ? (existingItem.term || '') : '';
+      document.getElementById('gContext').value = existingItem ? (existingItem.context || '') : '';
+      document.getElementById('gTechnical').value = existingItem ? (existingItem.technical || '') : '';
+      document.getElementById('gStatus').value = existingItem ? (existingItem.status || 'Sementara') : 'Sementara';
+      document.getElementById('newGlossaryModal').classList.remove('hidden');
+    }
+
     function populateRefDropdown() {
       const sel = document.getElementById('fRefSelect');
       if (!sel) return;
@@ -1067,15 +1256,6 @@
           const label = [r.title, r.author, r.year].filter(Boolean).join(' — ');
           return `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`;
         }).join('');
-    }
-
-    function openFindingModal(prefillIssue = '', prefillCorrection = '', prefillReference = '', prefillLocation = '') {
-      populateRefDropdown();
-      document.getElementById('fLocation').value = prefillLocation || '';
-      document.getElementById('fIssue').value = prefillIssue || '';
-      document.getElementById('fCorrection').value = prefillCorrection || '';
-      document.getElementById('fReference').value = prefillReference || '';
-      document.getElementById('newFindingModal').classList.remove('hidden');
     }
 
     function exportBackupJson() {
@@ -1119,14 +1299,35 @@
     function downloadMarkdownReport() {
       const p = getActiveProject();
       if (!p) return showToast('Belum ada proyek aktif');
-      let md = `# ${p.title}\n\n**Sumber:** ${p.source || '-'}\n**Penelaah:** ${getReviewerName()}\n\n## I. Kompendium Temuan Kritis\n`;
+      let md = `# ${p.title}\n\n**Sumber:** ${p.source || '-'}\n**Penelaah:** ${getReviewerName()}\n\n## I. Ringkasan Checklist SRW-12\n`;
+      const filledStages = SRW12_STAGES.filter(st => {
+        const d = p.stages && p.stages[st.id];
+        return d && (String(d.note || '').trim() !== '' || d.status === 'Terverifikasi');
+      });
+      if (filledStages.length === 0) {
+        md += `\nBelum ada catatan pada Checklist 12 Tahap.\n`;
+      } else {
+        filledStages.forEach(st => {
+          const d = p.stages[st.id];
+          md += `\n### Tahap ${st.code}: ${st.title} [${d.status || 'Draf'}]\n${d.note || '-'}\n`;
+        });
+      }
+      md += `\n## II. Kompendium Temuan Kritis\n`;
       (p.findings || []).forEach((f, i) => {
         md += `\n### ${i + 1}. ${f.location || '-'} [${f.status}]\n- **Kekeliruan:** ${f.issue}\n- **Pelurusan:** ${f.correction || '-'}\n- **Rujukan:** ${f.reference || '-'}\n- **Oleh:** ${f.reviewer || '-'}\n`;
       });
-      md += `\n## II. Glosarium Analitis\n`;
+      md += `\n## III. Glosarium Analitis\n`;
       (p.glossary || []).forEach(g => {
         md += `- **${g.term}**: ${g.context} *(Teknis: ${g.technical})*\n`;
       });
+      md += `\n## IV. Daftar Pustaka\n`;
+      if ((p.references || []).length === 0) {
+        md += `\nBelum ada daftar pustaka tercatat.\n`;
+      } else {
+        (p.references || []).forEach((r, i) => {
+          md += `${i + 1}. ${r.title}${r.author ? ` — ${r.author}` : ''}${r.year ? ` (${r.year})` : ''}\n`;
+        });
+      }
       const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -1168,6 +1369,7 @@
       lastAiTask = task;
       out.textContent = `⏳ Sedang menjalankan ${taskNames[task]}...`;
       document.getElementById('closeAiOutputBtn').classList.remove('hidden');
+      document.getElementById('aiQuickSaveChecklistBtn').classList.remove('hidden');
       document.getElementById('aiQuickExtractFindingBtn').classList.remove('hidden');
       document.getElementById('aiQuickExtractGlossaryBtn').classList.remove('hidden');
 
@@ -1256,51 +1458,65 @@
       e.preventDefault();
       const p = getActiveProject();
       if (!p) return showToast('Buat proyek terlebih dahulu');
+      const editId = document.getElementById('fEditId').value;
       const refText = document.getElementById('fReference').value.trim();
       const saveRef = document.getElementById('fSaveRefCheck').checked;
       p.findings = p.findings || [];
-      p.findings.push({
-        id: 'f-' + Date.now(),
+      const payload = {
         location: document.getElementById('fLocation').value.trim() || '-',
         issue: document.getElementById('fIssue').value.trim(),
         correction: document.getElementById('fCorrection').value.trim() || '-',
         reference: refText || '-',
         status: document.getElementById('fStatus').value,
         reviewer: getReviewerName()
-      });
+      };
+      if (editId) {
+        const idx = p.findings.findIndex(f => f.id === editId);
+        if (idx !== -1) p.findings[idx] = { ...p.findings[idx], ...payload };
+      } else {
+        p.findings.push({ id: 'f-' + Date.now(), ...payload });
+      }
       if (saveRef && refText) {
         p.references = p.references || [];
         p.references.push({ id: 'r-' + Date.now(), title: refText, author: '', year: '', reviewer: getReviewerName() });
       }
       saveState();
       e.target.reset();
+      document.getElementById('fEditId').value = '';
       document.getElementById('newFindingModal').classList.add('hidden');
       renderAll();
-      showToast('Temuan kritis disimpan');
+      showToast(editId ? 'Temuan kritis diperbarui' : 'Temuan kritis disimpan');
     });
 
     // Glosarium
     document.getElementById('openNewGlossaryBtn')?.addEventListener('click', () => {
-      document.getElementById('newGlossaryModal').classList.remove('hidden');
+      openGlossaryModal(null);
     });
     document.getElementById('newGlossaryForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const p = getActiveProject();
       if (!p) return showToast('Buat proyek terlebih dahulu');
+      const editId = document.getElementById('gEditId').value;
       p.glossary = p.glossary || [];
-      p.glossary.push({
-        id: 'g-' + Date.now(),
+      const payload = {
         term: document.getElementById('gTerm').value.trim(),
         context: document.getElementById('gContext').value.trim() || '-',
         technical: document.getElementById('gTechnical').value.trim() || '-',
         status: document.getElementById('gStatus').value,
         reviewer: getReviewerName()
-      });
+      };
+      if (editId) {
+        const idx = p.glossary.findIndex(g => g.id === editId);
+        if (idx !== -1) p.glossary[idx] = { ...p.glossary[idx], ...payload };
+      } else {
+        p.glossary.push({ id: 'g-' + Date.now(), ...payload });
+      }
       saveState();
       e.target.reset();
+      document.getElementById('gEditId').value = '';
       document.getElementById('newGlossaryModal').classList.add('hidden');
       renderAll();
-      showToast('Istilah glosarium disimpan');
+      showToast(editId ? 'Istilah glosarium diperbarui' : 'Istilah glosarium disimpan');
     });
 
     // Daftar Pustaka
@@ -1371,8 +1587,25 @@
     document.getElementById('closeAiOutputBtn')?.addEventListener('click', () => {
       document.getElementById('aiOutputBox').textContent = 'Hasil analisis AI akan muncul di sini.';
       document.getElementById('closeAiOutputBtn').classList.add('hidden');
+      document.getElementById('aiQuickSaveChecklistBtn').classList.add('hidden');
       document.getElementById('aiQuickExtractFindingBtn').classList.add('hidden');
       document.getElementById('aiQuickExtractGlossaryBtn').classList.add('hidden');
+    });
+    document.getElementById('aiQuickSaveChecklistBtn')?.addEventListener('click', () => {
+      const p = getActiveProject();
+      if (!p) return showToast('Buat proyek terlebih dahulu');
+      const text = (lastAiText || document.getElementById('aiOutputBox').textContent || '').trim();
+      if (!text) return showToast('Belum ada hasil analisis untuk disimpan');
+      const taskStageMap = { structure: 5, glossary: 6, critical: 7, compare: 8 };
+      const stageId = taskStageMap[lastAiTask] || 5;
+      p.stages = p.stages || {};
+      p.stages[stageId] = {
+        status: 'Terverifikasi',
+        note: text
+      };
+      saveState();
+      renderAll();
+      showToast(`Hasil AI berhasil disimpan ke Checklist Tahap ${String(stageId).padStart(2, '0')}!`);
     });
     document.getElementById('aiQuickExtractFindingBtn')?.addEventListener('click', () => {
       const raw = (lastAiText || document.getElementById('aiOutputBox').textContent || '').trim();
@@ -1407,11 +1640,15 @@
         renderAll();
         showToast(`${lines.length} istilah masuk ke Glosarium`);
       } else {
-        document.getElementById('gTerm').value = 'Istilah dari AI';
-        document.getElementById('gContext').value = (lastAiText || '').slice(0, 200);
-        document.getElementById('newGlossaryModal').classList.remove('hidden');
+        openGlossaryModal(null);
       }
     });
+
+    // Filter & Pencarian
+    document.getElementById('findingsSearchInput')?.addEventListener('input', renderFindings);
+    document.getElementById('findingsStatusFilter')?.addEventListener('change', renderFindings);
+    document.getElementById('glossarySearchInput')?.addEventListener('input', renderGlossary);
+    document.getElementById('glossaryStatusFilter')?.addEventListener('change', renderGlossary);
 
     // Export Buttons
     document.getElementById('printReportBtn')?.addEventListener('click', () => window.print());
