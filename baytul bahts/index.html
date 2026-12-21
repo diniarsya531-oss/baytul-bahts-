@@ -49,6 +49,18 @@
       font-size: 1.1em;
       line-height: 1.9;
     }
+    /* Aksen ornamen geometris halus untuk Hero Banner */
+    .hero-ornament {
+      background-image: radial-gradient(rgba(180, 138, 62, 0.14) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    /* Styling ringan untuk hasil AI yang sudah diformat */
+    .ai-formatted p { margin-bottom: 0.6rem; }
+    .ai-formatted p:last-child { margin-bottom: 0; }
+    .ai-formatted ul { list-style-type: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
+    .ai-formatted li { margin-bottom: 0.3rem; }
+    .ai-formatted strong { color: #5E122C; font-weight: 700; }
+    .ai-formatted h4 { font-family: 'Merriweather', serif; font-weight: 700; color: #5E122C; margin: 0.75rem 0 0.35rem; font-size: 0.95rem; }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; }
@@ -159,14 +171,18 @@
 
       <!-- VIEW 1: BERANDA & PROYEK -->
       <section id="view-projects" class="view-section space-y-8 max-w-6xl mx-auto">
-        <div class="bg-gradient-to-br from-white via-[#FCF7F8] to-[#F5E8EC] rounded-2xl p-6 sm:p-8 border border-emeraldDeep/15 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <div>
-            <span class="inline-block text-[11px] uppercase tracking-widest bg-goldLight text-goldAccent px-3 py-1 rounded-full font-semibold mb-3">Tahqīq 'Ilmi &amp; Telaah Kritis</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">Baytul Bahts</h2>
-            <p class="text-sm text-slate-600 mt-2 max-w-xl leading-relaxed">Telaah kritis bahan ajar, makalah, dan literatur ilmiah secara terstruktur menggunakan 12 tahap metodologi SRW-12.</p>
+        <div class="relative overflow-hidden bg-gradient-to-br from-[#2A0815] via-emeraldDeep to-[#801B3C] text-white rounded-3xl p-6 sm:p-9 shadow-xl border border-goldAccent/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div class="hero-ornament pointer-events-none absolute inset-0 opacity-60"></div>
+          <div class="relative z-10">
+            <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest bg-goldAccent/25 border border-goldAccent/50 text-goldLight px-3.5 py-1 rounded-full font-semibold mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E2C27D]"></span>
+              Tahqīq 'Ilmi &amp; Telaah Kritis
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-sm">Baytul Bahts</h2>
+            <p class="text-sm text-rose-100/90 mt-2.5 max-w-xl leading-relaxed">Telaah kritis bahan ajar, makalah, dan literatur ilmiah secara terstruktur menggunakan 12 tahap metodologi SRW-12.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="openNewProjectBtn" type="button" class="bg-gradient-to-r from-emeraldDeep to-[#801B3C] hover:from-[#4A0E23] hover:to-[#6E1633] text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-md transition-all whitespace-nowrap">
+          <div class="relative z-10 flex flex-wrap items-center gap-2 shrink-0">
+            <button id="openNewProjectBtn" type="button" class="bg-gradient-to-r from-[#D9B875] to-goldAccent hover:from-[#E5C98E] hover:to-[#C59B4D] text-[#2A0815] font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all whitespace-nowrap">
               + Buat Proyek Baru
             </button>
           </div>
@@ -174,20 +190,29 @@
 
         <!-- Statistik -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Proyek Tersimpan</div>
-            <div id="statTotalProjects" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">0</div>
-            <div class="text-xs text-slate-500 mt-1">Tersimpan di perangkat Anda</div>
+          <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder border-t-4 border-t-emeraldDeep shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-start justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Proyek Tersimpan</div>
+              <div id="statTotalProjects" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">0</div>
+              <div class="text-xs text-slate-500 mt-1">Tersimpan di perangkat Anda</div>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200/70 text-emeraldDeep flex items-center justify-center text-xl shrink-0">📁</div>
           </div>
-          <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Temuan Kritis Tercatat</div>
-            <div id="statTotalFindings" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">0</div>
-            <div class="text-xs text-slate-500 mt-1">Pada proyek yang sedang aktif</div>
+          <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder border-t-4 border-t-amber-500 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-start justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Temuan Kritis Tercatat</div>
+              <div id="statTotalFindings" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">0</div>
+              <div class="text-xs text-slate-500 mt-1">Pada proyek yang sedang aktif</div>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200/70 text-amber-700 flex items-center justify-center text-xl shrink-0">⚠️</div>
           </div>
-          <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Entri Glosarium Analitis</div>
-            <div id="statTotalGlossary" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">0</div>
-            <div class="text-xs text-slate-500 mt-1">Makna kontekstual vs teknis</div>
+          <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder border-t-4 border-t-goldAccent shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-start justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Entri Glosarium Analitis</div>
+              <div id="statTotalGlossary" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">0</div>
+              <div class="text-xs text-slate-500 mt-1">Makna kontekstual vs teknis</div>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-goldLight/60 border border-goldAccent/30 text-goldAccent flex items-center justify-center text-xl shrink-0">📖</div>
           </div>
         </div>
 
@@ -255,7 +280,7 @@
                     <button id="closeAiOutputBtn" type="button" class="hidden text-[11px] font-semibold border border-warmBorder text-slate-500 hover:bg-slate-100 px-2.5 py-1 rounded-full transition-all">Tutup</button>
                   </div>
                 </div>
-                <div id="aiOutputBox" dir="auto" class="flex-1 min-h-[280px] max-h-[400px] overflow-y-auto rounded-xl border border-warmBorder border-l-4 border-l-emeraldDeep bg-gradient-to-br from-[#FCF7F8] to-[#F5E8EC] p-5 text-sm leading-relaxed text-slate-700 whitespace-pre-wrap">Hasil analisis AI akan muncul di sini. Pilih salah satu kartu analisis di bawah setelah memasukkan teks sumber.</div>
+                <div id="aiOutputBox" dir="auto" class="ai-formatted flex-1 min-h-[280px] max-h-[400px] overflow-y-auto rounded-xl border border-warmBorder border-l-4 border-l-emeraldDeep bg-gradient-to-br from-[#FCF7F8] to-[#F5E8EC] p-5 text-sm leading-relaxed text-slate-700">Hasil analisis AI akan muncul di sini. Pilih salah satu kartu analisis di bawah setelah memasukkan teks sumber.</div>
               </div>
             </div>
 
@@ -674,6 +699,38 @@
         .replace(/'/g, '&#39;');
     }
 
+    function formatAiMarkdown(raw) {
+      const escaped = escapeHtml(raw || '');
+      const lines = escaped.split('\n');
+      let html = '';
+      let inList = false;
+
+      const formatInline = (text) =>
+        text
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+      lines.forEach((line) => {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          if (inList) { html += '</ul>'; inList = false; }
+          return;
+        }
+        if (/^#{1,4}\s+/.test(trimmed)) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<h4>${formatInline(trimmed.replace(/^#{1,4}\s+/, ''))}</h4>`;
+        } else if (/^[\*\-]\s+/.test(trimmed)) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += `<li>${formatInline(trimmed.replace(/^[\*\-]\s+/, ''))}</li>`;
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<p>${formatInline(trimmed)}</p>`;
+        }
+      });
+      if (inList) html += '</ul>';
+      return html || '<p>-</p>';
+    }
+
     function statusBadgeClass(status) {
       if (status === 'Terverifikasi' || status === 'Disetujui') {
         return 'bg-emerald-100 text-emerald-950 border-emerald-500';
@@ -775,7 +832,7 @@
         const pct = Math.round((done / 12) * 100);
         const isActive = p.id === (pActive?.id);
         return `
-          <article class="bg-ivoryCard rounded-2xl p-5 border ${isActive ? 'border-goldAccent ring-1 ring-goldAccent/30' : 'border-slate-200'} shadow-sm flex flex-col justify-between gap-4">
+          <article class="bg-ivoryCard rounded-2xl p-6 border ${isActive ? 'border-goldAccent ring-1 ring-goldAccent/30 shadow-md' : 'border-warmBorder shadow-sm'} hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isActive ? 'bg-goldLight text-emeraldDeep' : 'bg-slate-100 text-slate-600'}">${isActive ? 'Proyek Aktif' : 'Tersimpan'}</span>
@@ -1387,10 +1444,10 @@
           throw new Error(data?.error || 'Gagal menghubungi server AI.');
         }
         lastAiText = data.reply || 'Tidak ada respons teks dari AI.';
-        out.textContent = lastAiText;
+        out.innerHTML = formatAiMarkdown(lastAiText);
       } catch (err) {
         lastAiText = `[Info Server Belum Terhubung]\n\n${err.message}`;
-        out.textContent = lastAiText;
+        out.innerHTML = formatAiMarkdown(lastAiText);
       }
     }
 
