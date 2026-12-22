@@ -1242,8 +1242,8 @@
               const d = p.stages[st.id];
               return `
                 <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
-                  <div class="font-semibold text-emeraldDeep">Tahap ${st.code}: ${escapeHtml(st.title)} [${escapeHtml(d.status || 'Draf')}]</div>
-                  <div class="mt-1 whitespace-pre-wrap" dir="auto">${escapeHtml(d.note || '-')}</div>
+                  <div class="font-semibold text-emeraldDeep mb-1">Tahap ${st.code}: ${escapeHtml(st.title)} [${escapeHtml(d.status || 'Draf')}]</div>
+                  <div class="ai-formatted leading-relaxed" dir="auto">${formatAiMarkdown(d.note || '-')}</div>
                 </div>
               `;
             }).join('')}
@@ -1254,8 +1254,8 @@
           <div class="space-y-3 text-xs">
             ${(p.findings || []).length === 0 ? '<p class="text-slate-500">Belum ada temuan kritis tercatat.</p>' : (p.findings || []).map((f, i) => `
               <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
-                <div class="font-semibold text-emeraldDeep">${i + 1}. ${escapeHtml(f.location || '-')} [${escapeHtml(f.status)}]</div>
-                <div class="mt-1" dir="auto"><strong>Kekeliruan:</strong> ${escapeHtml(f.issue)}</div>
+                <div class="font-semibold text-emeraldDeep mb-1">${i + 1}. ${escapeHtml(f.location || '-')} [${escapeHtml(f.status)}]</div>
+                <div class="mt-1 ai-formatted" dir="auto"><strong>Kekeliruan:</strong> ${formatAiMarkdown(f.issue)}</div>
                 <div class="mt-1" dir="auto"><strong>Pelurusan:</strong> ${escapeHtml(f.correction || '-')}</div>
                 <div class="mt-1" dir="auto"><strong>Rujukan:</strong> ${escapeHtml(f.reference || '-')}</div>
               </div>
@@ -1414,7 +1414,16 @@
       const p = getActiveProject();
       if (!p) return showToast('Belum ada proyek aktif');
       const content = document.getElementById('exportPreview').innerHTML;
-      const html = `<html><head><meta charset="utf-8"><title>${escapeHtml(p.title)}</title></head><body style="font-family:Georgia,serif;">${content}</body></html>`;
+      const wordStyles = `
+        body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.5; color: #1f2937; margin: 20px; }
+        h3 { font-size: 18pt; color: #5E122C; margin: 6px 0 4px; }
+        h4 { font-size: 13pt; color: #5E122C; margin: 16px 0 6px; border-bottom: 1px solid #e5e2dc; padding-bottom: 3px; }
+        p { margin: 4px 0 8px; }
+        ul { margin: 4px 0 8px 20px; padding-left: 16px; }
+        li { margin-bottom: 4px; }
+        strong { color: #5E122C; }
+      `;
+      const html = `<html><head><meta charset="utf-8"><title>${escapeHtml(p.title)}</title><style>${wordStyles}</style></head><body>${content}</body></html>`;
       const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
