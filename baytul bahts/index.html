@@ -290,6 +290,7 @@
                     <button id="aiQuickSaveChecklistBtn" type="button" class="hidden text-[11px] font-semibold bg-emeraldDeep hover:bg-emeraldSoft text-white px-2.5 py-1 rounded-full transition-all">+ Simpan ke Checklist</button>
                     <button id="aiQuickExtractFindingBtn" type="button" class="hidden text-[11px] font-semibold bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded-full transition-all">+ Ekstrak ke Temuan</button>
                     <button id="aiQuickExtractGlossaryBtn" type="button" class="hidden text-[11px] font-semibold bg-emeraldSoft hover:bg-emeraldDeep text-white px-2.5 py-1 rounded-full transition-all">+ Simpan ke Glosarium</button>
+                    <button id="aiQuickSaveReferenceBtn" type="button" class="hidden text-[11px] font-semibold bg-slate-700 hover:bg-slate-800 text-white px-2.5 py-1 rounded-full transition-all">+ Simpan ke Daftar Pustaka</button>
                     <button id="closeAiOutputBtn" type="button" class="hidden text-[11px] font-semibold border border-warmBorder text-slate-500 hover:bg-slate-100 px-2.5 py-1 rounded-full transition-all">Tutup</button>
                   </div>
                 </div>
@@ -307,21 +308,21 @@
                 <div class="font-semibold text-xs text-emeraldDeep group-hover:text-white">Struktur &amp; Konteks</div>
                 <div class="text-[11px] text-slate-500 group-hover:text-rose-100 mt-0.5">Tema &amp; alur argumen</div>
               </button>
-              <button type="button" data-task="glossary" class="ai-action-btn group text-left p-4 rounded-xl border border-warmBorder bg-ivoryBg hover:bg-emeraldDeep hover:border-emeraldDeep transition-all">
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-base">📖</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-goldLight text-goldAccent group-hover:bg-white/20 group-hover:text-goldLight">Tahap 06</span>
-                </div>
-                <div class="font-semibold text-xs text-emeraldDeep group-hover:text-white">Glosarium Analitis</div>
-                <div class="text-[11px] text-slate-500 group-hover:text-rose-100 mt-0.5">Makna vs definisi baku</div>
-              </button>
               <button type="button" data-task="critical" class="ai-action-btn group text-left p-4 rounded-xl border border-warmBorder bg-ivoryBg hover:bg-emeraldDeep hover:border-emeraldDeep transition-all">
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="text-base">⚠️</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-goldLight text-goldAccent group-hover:bg-white/20 group-hover:text-goldLight">Tahap 07</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-goldLight text-goldAccent group-hover:bg-white/20 group-hover:text-goldLight">Tahap 06</span>
                 </div>
                 <div class="font-semibold text-xs text-emeraldDeep group-hover:text-white">Temuan Kritis &amp; Ejaan</div>
                 <div class="text-[11px] text-slate-500 group-hover:text-rose-100 mt-0.5">Koreksi konsep &amp; typo</div>
+              </button>
+              <button type="button" data-task="glossary" class="ai-action-btn group text-left p-4 rounded-xl border border-warmBorder bg-ivoryBg hover:bg-emeraldDeep hover:border-emeraldDeep transition-all">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-base">📖</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-goldLight text-goldAccent group-hover:bg-white/20 group-hover:text-goldLight">Tahap 07</span>
+                </div>
+                <div class="font-semibold text-xs text-emeraldDeep group-hover:text-white">Glosarium Analitis</div>
+                <div class="text-[11px] text-slate-500 group-hover:text-rose-100 mt-0.5">Makna vs definisi baku</div>
               </button>
               <button type="button" data-task="compare" class="ai-action-btn group text-left p-4 rounded-xl border border-warmBorder bg-ivoryBg hover:bg-emeraldDeep hover:border-emeraldDeep transition-all">
                 <div class="flex items-center justify-between mb-1.5">
@@ -569,8 +570,8 @@
       { id: 3, code: '03', title: 'Perancangan Metodologi', desc: 'Standar analisis dan kriteria verifikasi.' },
       { id: 4, code: '04', title: 'Akuisisi & Ekstraksi Teks', desc: 'Penyiapan teks/PDF dan pelacakan halaman.' },
       { id: 5, code: '05', title: 'Analisis Struktur & Konteks', desc: 'Tema utama, gagasan pokok, dan alur argumen.' },
-      { id: 6, code: '06', title: 'Analisis Terminologi (Glosarium)', desc: 'Makna kontekstual vs definisi teknis baku.' },
-      { id: 7, code: '07', title: 'Analisis Kritis & Argumentatif', desc: 'Deteksi kekeliruan konsep, rujukan, atau ejaan.' },
+      { id: 6, code: '06', title: 'Analisis Kritis & Argumentatif', desc: 'Deteksi kekeliruan konsep, rujukan, atau ejaan.' },
+      { id: 7, code: '07', title: 'Analisis Terminologi (Glosarium)', desc: 'Makna kontekstual vs definisi teknis baku.' },
       { id: 8, code: '08', title: 'Penelusuran Literatur', desc: 'Pencarian rujukan primer dan literatur pembanding.' },
       { id: 9, code: '09', title: 'Analisis Komparatif', desc: 'Perbandingan adil dengan sumber lintas kalangan.' },
       { id: 10, code: '10', title: 'Verifikasi Temuan', desc: 'Pengecekan bukti langsung ke sumber asli.' },
@@ -1002,7 +1003,7 @@
                     <td class="px-4 py-3.5 text-slate-800 max-w-md" dir="auto">
                       <div class="flex items-start gap-2">
                         <span class="text-goldAccent font-bold">${isOpen ? '▾' : '▸'}</span>
-                        <span class="line-clamp-2">${escapeHtml(f.issue)}</span>
+                        <span class="${isOpen ? '' : 'line-clamp-2'}">${escapeHtml(f.issue)}</span>
                       </div>
                     </td>
                     <td class="px-4 py-3.5">
@@ -1021,7 +1022,11 @@
                   </tr>
                   ${isOpen ? `
                   <tr class="bg-ivoryBg/60">
-                    <td colspan="5" class="px-6 py-4 space-y-2 border-l-4 border-goldAccent">
+                    <td colspan="5" class="px-6 py-4 space-y-3 border-l-4 border-goldAccent">
+                      <div dir="auto">
+                        <div class="font-bold text-emeraldDeep mb-1">Kekeliruan / Catatan Lengkap:</div>
+                        <div class="ai-formatted text-slate-700 leading-relaxed">${formatAiMarkdown(f.issue)}</div>
+                      </div>
                       <div dir="auto"><span class="font-bold text-emeraldDeep">Pelurusan / Koreksi:</span> ${escapeHtml(f.correction || '-')}</div>
                       <div dir="auto"><span class="font-bold text-emeraldDeep">Rujukan Primer:</span> ${escapeHtml(f.reference || '-')}</div>
                     </td>
@@ -1425,14 +1430,14 @@
       const out = document.getElementById('aiOutputBox');
       const taskNames = {
         structure: 'Analisis Struktur & Konteks (Tahap 05)',
-        glossary: 'Glosarium Analitis (Tahap 06)',
-        critical: 'Temuan Kritis & Ejaan (Tahap 07)',
+        critical: 'Temuan Kritis & Ejaan (Tahap 06)',
+        glossary: 'Glosarium Analitis (Tahap 07)',
         compare: 'Rujukan Lintas Kalangan (Tahap 08–09)'
       };
       const prompts = {
         structure: 'Lakukan analisis struktur & konteks (Tahap 05 SRW-12): identifikasi tema utama, gagasan pokok, dan alur argumen dari teks berikut dalam bahasa Indonesia yang rapi.',
-        glossary: 'Susun Glosarium Analitis (Tahap 06 SRW-12) dari teks berikut dengan format per baris (tanpa nomor/bullet): ISTILAH | Makna Kontekstual | Definisi Teknis Baku.',
-        critical: 'Lakukan Analisis Kritis & Ejaan (Tahap 07 SRW-12) terhadap teks berikut dengan format per baris (tanpa nomor/bullet): LOKASI | Kekeliruan atau Kutipan | Pelurusan Ilmiah | Rujukan Primer.',
+        critical: 'Lakukan Analisis Kritis & Ejaan (Tahap 06 SRW-12) terhadap teks berikut dengan format per baris (tanpa nomor/bullet): LOKASI | Kekeliruan atau Kutipan | Pelurusan Ilmiah | Rujukan Primer.',
+        glossary: 'Susun Glosarium Analitis (Tahap 07 SRW-12) dari teks berikut dengan format per baris (tanpa nomor/bullet): ISTILAH | Makna Kontekstual | Definisi Teknis Baku.',
         compare: 'Lakukan Analisis Rujukan Lintas Kalangan (Tahap 08–09 SRW-12): sebutkan rujukan primer atau sudut pandang ilmiah pembanding yang relevan untuk teks berikut.'
       };
 
@@ -1460,6 +1465,7 @@
       document.getElementById('aiQuickSaveChecklistBtn').classList.remove('hidden');
       document.getElementById('aiQuickExtractFindingBtn').classList.remove('hidden');
       document.getElementById('aiQuickExtractGlossaryBtn').classList.remove('hidden');
+      document.getElementById('aiQuickSaveReferenceBtn').classList.remove('hidden');
 
       const fullPrompt = `${prompts[task]}\n\nTEKS SUMBER:\n${text}`;
 
@@ -1678,13 +1684,14 @@
       document.getElementById('aiQuickSaveChecklistBtn').classList.add('hidden');
       document.getElementById('aiQuickExtractFindingBtn').classList.add('hidden');
       document.getElementById('aiQuickExtractGlossaryBtn').classList.add('hidden');
+      document.getElementById('aiQuickSaveReferenceBtn').classList.add('hidden');
     });
     document.getElementById('aiQuickSaveChecklistBtn')?.addEventListener('click', () => {
       const p = getActiveProject();
       if (!p) return showToast('Buat proyek terlebih dahulu');
       const text = (lastAiText || document.getElementById('aiOutputBox').textContent || '').trim();
       if (!text) return showToast('Belum ada hasil analisis untuk disimpan');
-      const taskStageMap = { structure: 5, glossary: 6, critical: 7, compare: 8 };
+      const taskStageMap = { structure: 5, critical: 6, glossary: 7, compare: 8 };
       const stageId = taskStageMap[lastAiTask] || 5;
       p.stages = p.stages || {};
       p.stages[stageId] = {
@@ -1696,13 +1703,41 @@
       showToast(`Hasil AI berhasil disimpan ke Checklist Tahap ${String(stageId).padStart(2, '0')}!`);
     });
     document.getElementById('aiQuickExtractFindingBtn')?.addEventListener('click', () => {
+      const p = getActiveProject();
+      if (!p) return showToast('Buat proyek terlebih dahulu');
       const raw = (lastAiText || document.getElementById('aiOutputBox').textContent || '').trim();
-      const firstPipeLine = raw.split('\n').map(l => l.trim()).find(l => l.includes('|'));
-      if (firstPipeLine) {
-        const parts = firstPipeLine.split('|').map(s => s.trim());
-        openFindingModal(parts[1] || parts[0], parts[2] || '', parts[3] || '', parts[0] || '');
+      if (!raw) return showToast('Belum ada hasil analisis untuk diekstrak');
+      const pipeLines = raw.split('\n').map(l => l.trim()).filter(l => l.includes('|'));
+      p.findings = p.findings || [];
+      if (pipeLines.length > 0) {
+        pipeLines.forEach((line, idx) => {
+          const parts = line.split('|').map(s => s.trim());
+          p.findings.push({
+            id: 'f-' + Date.now() + '-' + idx,
+            location: parts[0] || '-',
+            issue: parts[1] || parts[0] || '-',
+            correction: parts[2] || '-',
+            reference: parts[3] || '-',
+            status: 'Sementara',
+            reviewer: getReviewerName()
+          });
+        });
+        saveState();
+        renderAll();
+        showToast(`${pipeLines.length} temuan otomatis masuk ke Kompendium Temuan!`);
       } else {
-        openFindingModal(raw, '', '', '');
+        p.findings.push({
+          id: 'f-' + Date.now(),
+          location: '-',
+          issue: raw,
+          correction: '-',
+          reference: '-',
+          status: 'Sementara',
+          reviewer: getReviewerName()
+        });
+        saveState();
+        renderAll();
+        showToast('Hasil analisis otomatis masuk ke Kompendium Temuan!');
       }
     });
     document.getElementById('aiQuickExtractGlossaryBtn')?.addEventListener('click', () => {
@@ -1730,6 +1765,23 @@
       } else {
         openGlossaryModal(null);
       }
+    });
+    document.getElementById('aiQuickSaveReferenceBtn')?.addEventListener('click', () => {
+      const p = getActiveProject();
+      if (!p) return showToast('Buat proyek terlebih dahulu');
+      const raw = (lastAiText || document.getElementById('aiOutputBox').textContent || '').trim();
+      if (!raw) return showToast('Belum ada hasil analisis untuk disimpan ke Daftar Pustaka');
+      p.references = p.references || [];
+      p.references.push({
+        id: 'r-' + Date.now(),
+        title: raw,
+        author: 'Hasil Analisis AI',
+        year: String(new Date().getFullYear()),
+        reviewer: getReviewerName()
+      });
+      saveState();
+      renderAll();
+      showToast('Hasil analisis berhasil disimpan ke Daftar Pustaka!');
     });
 
     // Filter & Pencarian
