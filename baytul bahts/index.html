@@ -132,6 +132,9 @@
       <button type="button" data-view="workspace" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>📝</span><span>Ruang Telaah SRW-12</span>
       </button>
+      <button type="button" data-view="checklist" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
+        <span>✅</span><span>Checklist 12 Tahap</span>
+      </button>
       <button type="button" data-view="findings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>⚠️</span><span>Kompendium Temuan</span>
       </button>
@@ -241,10 +244,9 @@
             <h2 id="wsProjectTitle" class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep truncate mt-1">-</h2>
             <p id="wsProjectMeta" class="text-xs text-slate-600 mt-1 line-clamp-2">-</p>
           </div>
-          <div class="flex items-center gap-1.5 bg-ivoryBg p-1 rounded-xl border border-warmBorder shrink-0">
-            <button id="tabAiBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-emeraldDeep text-white">1. Asisten AI</button>
-            <button id="tabChecklistBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:bg-white">2. Checklist 12 Tahap</button>
-          </div>
+          <button type="button" onclick="switchView('checklist')" class="px-4 py-2 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep hover:text-white text-xs font-semibold transition-all shrink-0">
+            ✅ Buka Checklist 12 Tahap
+          </button>
         </div>
 
         <!-- Sub-tab: Asisten AI (Split Screen) -->
@@ -336,9 +338,18 @@
             <div id="aiSaveStageBar" class="hidden mt-3 flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-warmBorder"></div>
           </div>
         </div>
+      </section>
 
-        <!-- Sub-tab: Checklist 12 Tahap -->
-        <div id="wsChecklistPanel" class="hidden space-y-4"></div>
+      <!-- VIEW 2B: CHECKLIST 12 TAHAP -->
+      <section id="view-checklist" class="view-section hidden space-y-6 max-w-6xl mx-auto">
+        <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-goldAccent">Prosedur Metodologi</div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep mt-1">Checklist 12 Tahap SRW-12</h2>
+            <p class="text-xs text-slate-500 mt-1">Catat perkembangan setiap tahap analisis dari identifikasi hingga finalisasi laporan.</p>
+          </div>
+        </div>
+        <div id="wsChecklistPanel" class="space-y-4"></div>
       </section>
 
       <!-- VIEW 3: KOMPENDIUM TEMUAN -->
@@ -1512,19 +1523,9 @@
       });
     });
 
-    // Sub-tabs Workspace
-    document.getElementById('tabAiBtn')?.addEventListener('click', () => {
-      document.getElementById('wsAiPanel').classList.remove('hidden');
-      document.getElementById('wsChecklistPanel').classList.add('hidden');
-      document.getElementById('tabAiBtn').classList.add('bg-emeraldDeep', 'text-white');
-      document.getElementById('tabChecklistBtn').classList.remove('bg-emeraldDeep', 'text-white');
-    });
-    document.getElementById('tabChecklistBtn')?.addEventListener('click', () => {
-      document.getElementById('wsAiPanel').classList.add('hidden');
-      document.getElementById('wsChecklistPanel').classList.remove('hidden');
-      document.getElementById('tabChecklistBtn').classList.add('bg-emeraldDeep', 'text-white');
-      document.getElementById('tabAiBtn').classList.remove('bg-emeraldDeep', 'text-white');
-    });
+    // Sub-tabs Workspace (dibiarkan aman jika elemen sudah dipindah ke menu sidebar)
+    document.getElementById('tabAiBtn')?.addEventListener('click', () => switchView('workspace'));
+    document.getElementById('tabChecklistBtn')?.addEventListener('click', () => switchView('checklist'));
 
     // Tambah Proyek Baru
     document.getElementById('openNewProjectBtn')?.addEventListener('click', () => {
