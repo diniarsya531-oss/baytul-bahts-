@@ -293,7 +293,6 @@
                   <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Hasil Analisis Sistem</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <button id="aiQuickSaveStructureBtn" type="button" class="hidden text-[11px] font-semibold bg-goldAccent hover:bg-[#9E7834] text-white px-2.5 py-1 rounded-full transition-all">+ Simpan ke Struktur &amp; Konteks</button>
-                    <button id="aiQuickSaveChecklistBtn" type="button" class="hidden text-[11px] font-semibold bg-emeraldDeep hover:bg-emeraldSoft text-white px-2.5 py-1 rounded-full transition-all">+ Simpan ke Checklist</button>
                     <button id="aiQuickExtractFindingBtn" type="button" class="hidden text-[11px] font-semibold bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded-full transition-all">+ Ekstrak ke Temuan</button>
                     <button id="aiQuickExtractGlossaryBtn" type="button" class="hidden text-[11px] font-semibold bg-emeraldSoft hover:bg-emeraldDeep text-white px-2.5 py-1 rounded-full transition-all">+ Simpan ke Glosarium</button>
                     <button id="aiQuickSaveReferenceBtn" type="button" class="hidden text-[11px] font-semibold bg-slate-700 hover:bg-slate-800 text-white px-2.5 py-1 rounded-full transition-all">+ Simpan ke Daftar Pustaka</button>
@@ -1525,7 +1524,6 @@
       `;
       document.getElementById('closeAiOutputBtn').classList.remove('hidden');
       document.getElementById('aiQuickSaveStructureBtn').classList.remove('hidden');
-      document.getElementById('aiQuickSaveChecklistBtn').classList.remove('hidden');
       document.getElementById('aiQuickExtractFindingBtn').classList.remove('hidden');
       document.getElementById('aiQuickExtractGlossaryBtn').classList.remove('hidden');
       document.getElementById('aiQuickSaveReferenceBtn').classList.remove('hidden');
@@ -1735,7 +1733,6 @@
       document.getElementById('aiOutputBox').textContent = 'Hasil analisis AI akan muncul di sini.';
       document.getElementById('closeAiOutputBtn').classList.add('hidden');
       document.getElementById('aiQuickSaveStructureBtn').classList.add('hidden');
-      document.getElementById('aiQuickSaveChecklistBtn').classList.add('hidden');
       document.getElementById('aiQuickExtractFindingBtn').classList.add('hidden');
       document.getElementById('aiQuickExtractGlossaryBtn').classList.add('hidden');
       document.getElementById('aiQuickSaveReferenceBtn').classList.add('hidden');
@@ -1755,22 +1752,6 @@
       saveState();
       renderAll();
       showToast('Hasil Tahap 05 berhasil disimpan ke ruang Struktur & Konteks!');
-    });
-    document.getElementById('aiQuickSaveChecklistBtn')?.addEventListener('click', () => {
-      const p = getActiveProject();
-      if (!p) return showToast('Buat proyek terlebih dahulu');
-      const text = (lastAiText || document.getElementById('aiOutputBox').textContent || '').trim();
-      if (!text) return showToast('Belum ada hasil analisis untuk disimpan');
-      const taskStageMap = { structure: 5, critical: 6, glossary: 7, compare: 8 };
-      const stageId = taskStageMap[lastAiTask] || 5;
-      p.stages = p.stages || {};
-      p.stages[stageId] = {
-        status: 'Terverifikasi',
-        note: text
-      };
-      saveState();
-      renderAll();
-      showToast(`Hasil AI berhasil disimpan ke Checklist Tahap ${String(stageId).padStart(2, '0')}!`);
     });
     document.getElementById('aiQuickExtractFindingBtn')?.addEventListener('click', () => {
       const p = getActiveProject();
