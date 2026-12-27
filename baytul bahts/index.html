@@ -1429,7 +1429,7 @@
         return d && (String(d.note || '').trim() !== '' || d.status === 'Terverifikasi');
       });
       let secNo = 1;
-      const toRoman = (num) => ['I', 'II', 'III', 'IV', 'V'][num - 1] || num;
+      const toRoman = (num) => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][num - 1] || num;
       box.innerHTML = `
         <div class="border-b-2 border-emeraldDeep pb-4">
           <div class="text-xs uppercase tracking-widest text-goldAccent font-bold">Laporan Telaah Kritis SRW-12</div>
