@@ -141,6 +141,9 @@
       <button type="button" data-view="glossary" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>📖</span><span>Glosarium Analitis</span>
       </button>
+      <button type="button" data-view="padanan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
+        <span>⚖️</span><span>Padanan Ushul Fiqh &amp; Manthiq</span>
+      </button>
       <button type="button" data-view="checklist" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>✅</span><span>Checklist 12 Tahap</span>
       </button>
@@ -399,6 +402,11 @@
           </div>
           <button id="openNewGlossaryBtn" type="button" class="bg-emeraldDeep hover:bg-emeraldSoft text-white text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap">+ Tambah Istilah</button>
         </div>
+        <!-- Input Cepat Istilah yang Belum Dipahami (Tanya AI) -->
+        <form id="quickAskGlossaryForm" class="bg-gradient-to-r from-[#FCF7F8] to-[#F5E8EC] rounded-2xl p-4 border border-warmBorder border-l-4 border-l-goldAccent flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+          <input id="quickAskGlossaryInput" dir="auto" type="text" required placeholder="Ketik istilah yang belum Anda pahami untuk dijelaskan AI &amp; disimpan..." class="flex-1 rounded-xl border border-warmBorder bg-white px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+          <button id="quickAskGlossaryBtn" type="submit" class="bg-goldAccent hover:bg-[#9E7834] text-white text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap transition-all">✨ Jelaskan &amp; Simpan</button>
+        </form>
         <!-- Filter & Pencarian Glosarium -->
         <div class="flex flex-col sm:flex-row gap-3">
           <input id="glossarySearchInput" type="search" placeholder="Cari istilah, makna kontekstual, atau definisi teknis..." class="flex-1 rounded-xl border border-warmBorder bg-white px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
@@ -409,6 +417,33 @@
           </select>
         </div>
         <div id="glossaryContainer" class="bg-ivoryCard rounded-2xl border border-warmBorder overflow-hidden"></div>
+      </section>
+
+      <!-- VIEW 4B: GLOSARIUM PADANAN USHUL FIQH & MANTHIQ -->
+      <section id="view-padanan" class="view-section hidden space-y-6 max-w-6xl mx-auto">
+        <div class="bg-ivoryCard rounded-2xl p-6 border border-warmBorder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-goldAccent">Komparasi Ilmu Alat</div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep mt-1">Glosarium Padanan Ushul Fiqh &amp; Manthiq</h2>
+            <p class="text-xs text-slate-500 mt-1">Padanan istilah antara ilmu Ushul Fiqh dan ilmu Manthiq beserta penjelasan ringkas.</p>
+          </div>
+          <button id="openNewPadananBtn" type="button" class="bg-emeraldDeep hover:bg-emeraldSoft text-white text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap">+ Tambah Padanan</button>
+        </div>
+        <!-- Input Cepat Istilah Padanan (Tanya AI) -->
+        <form id="quickAskPadananForm" class="bg-gradient-to-r from-[#FCF7F8] to-[#F5E8EC] rounded-2xl p-4 border border-warmBorder border-l-4 border-l-goldAccent flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+          <input id="quickAskPadananInput" dir="auto" type="text" required placeholder="Ketik istilah yang belum dipahami (misal: Qiyas, Dilalah, 'Illat, Mafhum)..." class="flex-1 rounded-xl border border-warmBorder bg-white px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+          <button id="quickAskPadananBtn" type="submit" class="bg-goldAccent hover:bg-[#9E7834] text-white text-xs font-semibold px-4 py-2.5 rounded-xl whitespace-nowrap transition-all">✨ Jelaskan Padanan AI</button>
+        </form>
+        <!-- Filter & Pencarian Padanan -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="padananSearchInput" type="search" placeholder="Cari istilah Ushul Fiqh, padanan Manthiq, atau penjelasan..." class="flex-1 rounded-xl border border-warmBorder bg-white px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+          <select id="padananStatusFilter" class="rounded-xl border border-warmBorder bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emeraldDeep">
+            <option value="">Semua Status</option>
+            <option value="Sementara">Sementara</option>
+            <option value="Terverifikasi">Terverifikasi</option>
+          </select>
+        </div>
+        <div id="padananContainer" class="bg-ivoryCard rounded-2xl border border-warmBorder overflow-hidden"></div>
       </section>
 
       <!-- VIEW 5: DAFTAR PUSTAKA -->
@@ -548,36 +583,36 @@
     </div>
   </div>
 
-  <!-- MODAL: TAMBAH GLOSARIUM -->
-  <div id="newGlossaryModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+  <!-- MODAL: TAMBAH PADANAN USHUL FIQH & MANTHIQ -->
+  <div id="newPadananModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-goldAccent/30">
-      <h3 id="glossaryModalTitle" class="font-serif text-xl font-bold text-emeraldDeep">Tambah Istilah Glosarium</h3>
-      <form id="newGlossaryForm" class="mt-4 space-y-3">
-        <input type="hidden" id="gEditId" value="" />
+      <h3 id="padananModalTitle" class="font-serif text-xl font-bold text-emeraldDeep">Tambah Padanan Ushul Fiqh &amp; Manthiq</h3>
+      <form id="newPadananForm" class="mt-4 space-y-3">
+        <input type="hidden" id="pdEditId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Istilah</label>
-            <input id="gTerm" dir="auto" type="text" required placeholder="Misal: Asas Legalitas" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Istilah / Padanan Ushul Fiqh</label>
+            <input id="pdUshul" dir="auto" type="text" required placeholder="Misal: Qiyas / 'Illat" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
-            <select id="gStatus" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white">
+            <select id="pdStatus" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white">
               <option value="Sementara">Sementara</option>
               <option value="Terverifikasi">Terverifikasi</option>
             </select>
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Makna Kontekstual dalam Bacaan</label>
-          <textarea id="gContext" dir="auto" rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Padanan Ilmu Manthiq</label>
+          <input id="pdManthiq" dir="auto" type="text" placeholder="Misal: Tamtsil / Hadd al-Ausath" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Definisi Teknis Baku</label>
-          <textarea id="gTechnical" dir="auto" rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Penjelasan / Titik Temu &amp; Perbedaan</label>
+          <textarea id="pdDesc" dir="auto" rows="3" placeholder="Jelaskan perbandingan atau makna istilah..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" data-close-modal="newGlossaryModal" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-emeraldSoft">Simpan Istilah</button>
+          <button type="button" data-close-modal="newPadananModal" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-emeraldSoft">Simpan Padanan</button>
         </div>
       </form>
     </div>
@@ -623,6 +658,7 @@
             10: { status: 'Terverifikasi', note: 'Seluruh temuan inti sudah dicocokkan dengan UU terkait.' }
           },
           structures: [],
+          padanan: [],
           findings: [
             {
               id: 'f-1',
@@ -1138,6 +1174,7 @@
     function renderGlossary() {
       const p = getActiveProject();
       const box = document.getElementById('glossaryContainer');
+      if (!box) return;
       const allItems = p?.glossary || [];
       const query = (document.getElementById('glossarySearchInput')?.value || '').trim().toLowerCase();
       const statusFilter = document.getElementById('glossaryStatusFilter')?.value || '';
@@ -1152,14 +1189,8 @@
           <div class="p-10 text-center">
             <div class="text-4xl mb-3">📖</div>
             <h3 class="font-serif font-bold text-lg text-emeraldDeep">Belum Ada Entri Glosarium</h3>
-            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Ekstrak istilah penting lewat Asisten AI atau tambahkan manual.</p>
-            <div class="mt-4 flex flex-wrap justify-center gap-2">
-              <button type="button" id="ctaGlossAi" class="bg-emeraldDeep text-white text-xs font-semibold px-4 py-2 rounded-xl">Mulai Analisis dengan AI</button>
-              <button type="button" id="ctaGlossAdd" class="border border-emeraldDeep text-emeraldDeep text-xs font-semibold px-4 py-2 rounded-xl">+ Tambah Manual</button>
-            </div>
+            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Ekstrak istilah penting lewat Asisten AI, tanyakan istilah di kotak atas, atau tambahkan manual.</p>
           </div>`;
-        document.getElementById('ctaGlossAi')?.addEventListener('click', () => switchView('workspace'));
-        document.getElementById('ctaGlossAdd')?.addEventListener('click', () => openGlossaryModal(null));
         return;
       }
 
@@ -1231,6 +1262,105 @@
           saveState();
           renderAll();
           showToast('Istilah glosarium dihapus');
+        });
+      });
+    }
+
+    function renderPadanan() {
+      const p = getActiveProject();
+      const box = document.getElementById('padananContainer');
+      if (!box) return;
+      const allItems = p?.padanan || [];
+      const query = (document.getElementById('padananSearchInput')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('padananStatusFilter')?.value || '';
+      const items = allItems.filter(pd => {
+        const matchStatus = !statusFilter || pd.status === statusFilter;
+        const matchQuery = !query || [pd.ushul, pd.manthiq, pd.desc, pd.reviewer].some(v => String(v || '').toLowerCase().includes(query));
+        return matchStatus && matchQuery;
+      });
+
+      if (!p || allItems.length === 0) {
+        box.innerHTML = `
+          <div class="p-10 text-center">
+            <div class="text-4xl mb-3">⚖️</div>
+            <h3 class="font-serif font-bold text-lg text-emeraldDeep">Belum Ada Entri Padanan</h3>
+            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Ketik istilah di kotak AI di atas untuk otomatis dijelaskan padanannya, atau tambahkan secara manual.</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-2">
+              <button type="button" id="ctaPadananAdd" class="bg-emeraldDeep text-white text-xs font-semibold px-4 py-2 rounded-xl">+ Tambah Manual</button>
+            </div>
+          </div>`;
+        document.getElementById('ctaPadananAdd')?.addEventListener('click', () => openPadananModal(null));
+        return;
+      }
+
+      if (items.length === 0) {
+        box.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">Tidak ada entri padanan yang cocok dengan pencarian atau filter status.</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-ivoryBg text-slate-500 uppercase tracking-wider text-[10px] border-b border-warmBorder">
+              <tr>
+                <th class="px-5 py-3.5 font-semibold">Istilah Ushul Fiqh</th>
+                <th class="px-5 py-3.5 font-semibold">Padanan Ilmu Manthiq</th>
+                <th class="px-5 py-3.5 font-semibold">Penjelasan</th>
+                <th class="px-5 py-3.5 font-semibold">Status</th>
+                <th class="px-5 py-3.5 text-center font-semibold">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-warmBorder">
+              ${items.map(pd => `
+                <tr class="hover:bg-ivoryBg/60">
+                  <td class="px-4 py-3.5 font-serif font-bold text-emeraldDeep align-top" dir="auto">${escapeHtml(pd.ushul)}</td>
+                  <td class="px-4 py-3.5 font-semibold text-slate-800 align-top" dir="auto">${escapeHtml(pd.manthiq || '-')}</td>
+                  <td class="px-4 py-3.5 text-slate-700 align-top" dir="auto"><div class="ai-formatted leading-relaxed">${formatAiMarkdown(pd.desc || '-')}</div></td>
+                  <td class="px-4 py-3.5 align-top">
+                    <button type="button" data-toggle-padanan-status="${pd.id}" title="Klik untuk ubah status" class="toggle-padanan-status-btn inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border cursor-pointer transition-all hover:opacity-85 ${statusBadgeClass(pd.status)}">
+                      <span aria-hidden="true">${statusBadgeIcon(pd.status)}</span>
+                      <span>${escapeHtml(pd.status)}</span>
+                      <span aria-hidden="true">↻</span>
+                    </button>
+                    <div class="text-[11px] text-slate-500 mt-1">Oleh: ${escapeHtml(pd.reviewer || 'Penelaah')}</div>
+                  </td>
+                  <td class="px-4 py-3.5 text-center align-top">
+                    <div class="inline-flex items-center gap-2">
+                      <button type="button" data-edit-padanan="${pd.id}" class="edit-padanan-btn text-xs text-emeraldDeep hover:underline font-semibold">Edit</button>
+                      <button type="button" data-del-padanan="${pd.id}" class="del-padanan-btn text-xs text-rose-600 hover:text-rose-800 font-medium">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>`;
+
+      box.querySelectorAll('.toggle-padanan-status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = p.padanan.find(pd => pd.id === btn.dataset.togglePadananStatus);
+          if (!item) return;
+          item.status = item.status === 'Terverifikasi' ? 'Sementara' : 'Terverifikasi';
+          saveState();
+          renderPadanan();
+          showToast(`Status padanan diubah ke ${item.status}`);
+        });
+      });
+
+      box.querySelectorAll('.edit-padanan-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = p.padanan.find(pd => pd.id === btn.dataset.editPadanan);
+          if (!item) return;
+          openPadananModal(item);
+        });
+      });
+
+      box.querySelectorAll('.del-padanan-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          p.padanan = p.padanan.filter(pd => pd.id !== btn.dataset.delPadanan);
+          saveState();
+          renderAll();
+          showToast('Entri padanan dihapus');
         });
       });
     }
@@ -1343,6 +1473,18 @@
             `).join('')}
           </div>
         </div>
+        ${(p.padanan || []).length > 0 ? `
+        <div>
+          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${toRoman(secNo++)}. Glosarium Padanan Ushul Fiqh &amp; Manthiq (${(p.padanan || []).length})</h4>
+          <div class="space-y-2 text-xs">
+            ${(p.padanan || []).map((pd, i) => `
+              <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
+                <div class="font-semibold text-emeraldDeep" dir="auto">${i + 1}. ${escapeHtml(pd.ushul)} ⇄ ${escapeHtml(pd.manthiq || '-')} [${escapeHtml(pd.status || 'Sementara')}]</div>
+                <div class="mt-1 ai-formatted leading-relaxed" dir="auto">${formatAiMarkdown(pd.desc || '-')}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>` : ''}
         <div>
           <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${toRoman(secNo++)}. Ringkasan Checklist SRW-12 (${filledStages.length}/12 Terisi)</h4>
           <div class="space-y-2 text-xs">
@@ -1378,6 +1520,7 @@
       renderStructure();
       renderFindings();
       renderGlossary();
+      renderPadanan();
       renderReferences();
       renderExportPreview();
     }
@@ -1405,16 +1548,14 @@
       document.getElementById('newGlossaryModal').classList.remove('hidden');
     }
 
-    function populateRefDropdown() {
-      const sel = document.getElementById('fRefSelect');
-      if (!sel) return;
-      const p = getActiveProject();
-      const refs = p?.references || [];
-      sel.innerHTML = `<option value="">-- Pilih rujukan tersimpan atau ketik manual di bawah --</option>` +
-        refs.map(r => {
-          const label = [r.title, r.author, r.year].filter(Boolean).join(' — ');
-          return `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`;
-        }).join('');
+    function openPadananModal(existingItem = null) {
+      document.getElementById('padananModalTitle').textContent = existingItem ? 'Edit Padanan Ushul Fiqh & Manthiq' : 'Tambah Padanan Ushul Fiqh & Manthiq';
+      document.getElementById('pdEditId').value = existingItem ? existingItem.id : '';
+      document.getElementById('pdUshul').value = existingItem ? (existingItem.ushul || '') : '';
+      document.getElementById('pdManthiq').value = existingItem ? (existingItem.manthiq || '') : '';
+      document.getElementById('pdDesc').value = existingItem ? (existingItem.desc || '') : '';
+      document.getElementById('pdStatus').value = existingItem ? (existingItem.status || 'Sementara') : 'Sementara';
+      document.getElementById('newPadananModal').classList.remove('hidden');
     }
 
     // ---------- EKSPOR FILE ----------
@@ -1436,6 +1577,12 @@
       (p.glossary || []).forEach(g => {
         md += `- **${g.term}**: ${g.context} *(Teknis: ${g.technical})*\n`;
       });
+      if ((p.padanan || []).length > 0) {
+        md += `\n## Glosarium Padanan Ushul Fiqh & Manthiq\n`;
+        (p.padanan || []).forEach(pd => {
+          md += `- **${pd.ushul}** ⇄ **${pd.manthiq || '-'}**: ${pd.desc || '-'}\n`;
+        });
+      }
       md += `\n## Ringkasan Checklist SRW-12\n`;
       const filledStages = SRW12_STAGES.filter(st => {
         const d = p.stages && p.stages[st.id];
@@ -1585,6 +1732,7 @@
         structures: [],
         findings: [],
         glossary: [],
+        padanan: [],
         references: []
       };
       projects.unshift(proj);
@@ -1596,74 +1744,127 @@
       showToast('Proyek baru berhasil dibuat');
     });
 
-    // Temuan Kritis
-    document.getElementById('openNewFindingBtn')?.addEventListener('click', () => openFindingModal(''));
-    document.getElementById('fRefSelect')?.addEventListener('change', (e) => {
-      if (e.target.value) document.getElementById('fReference').value = e.target.value;
-    });
-    document.getElementById('newFindingForm')?.addEventListener('submit', (e) => {
+    // Glosarium - Tanya Istilah Sendiri dengan AI
+    document.getElementById('quickAskGlossaryForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const p = getActiveProject();
       if (!p) return showToast('Buat proyek terlebih dahulu');
-      const editId = document.getElementById('fEditId').value;
-      const refText = document.getElementById('fReference').value.trim();
-      const saveRef = document.getElementById('fSaveRefCheck').checked;
-      p.findings = p.findings || [];
-      const payload = {
-        location: document.getElementById('fLocation').value.trim() || '-',
-        issue: document.getElementById('fIssue').value.trim(),
-        correction: document.getElementById('fCorrection').value.trim() || '-',
-        reference: refText || '-',
-        status: document.getElementById('fStatus').value,
-        reviewer: getReviewerName()
-      };
-      if (editId) {
-        const idx = p.findings.findIndex(f => f.id === editId);
-        if (idx !== -1) p.findings[idx] = { ...p.findings[idx], ...payload };
-      } else {
-        p.findings.push({ id: 'f-' + Date.now(), ...payload });
+      const input = document.getElementById('quickAskGlossaryInput');
+      const btn = document.getElementById('quickAskGlossaryBtn');
+      const term = input.value.trim();
+      if (!term) return;
+
+      btn.disabled = true;
+      const oldText = btn.textContent;
+      btn.textContent = 'Mencari...';
+      try {
+        const prompt = `Jelaskan istilah berikut dalam bahasa Indonesia yang ringkas dan ilmiah dengan format tepat satu baris (tanpa nomor/bullet): ISTILAH | Makna Kontekstual | Definisi Teknis Baku.\n\nISTILAH: ${term}`;
+        const res = await fetch('/.netlify/functions/gemini', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Gagal menghubungi server AI.');
+        const reply = String(data.reply || '').trim();
+        const line = reply.split('\n').find(l => l.includes('|')) || '';
+        const parts = line ? line.split('|').map(s => s.trim()) : [term, reply, '-'];
+        p.glossary = p.glossary || [];
+        p.glossary.unshift({
+          id: 'g-' + Date.now(),
+          term: parts[0] || term,
+          context: parts[1] || '-',
+          technical: parts[2] || '-',
+          status: 'Sementara',
+          reviewer: getReviewerName()
+        });
+        saveState();
+        input.value = '';
+        renderAll();
+        showToast(`Istilah "${parts[0] || term}" berhasil dijelaskan & disimpan!`);
+      } catch (err) {
+        showToast(err.message || 'Gagal menghubungi AI');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
       }
-      if (saveRef && refText) {
-        p.references = p.references || [];
-        p.references.push({ id: 'r-' + Date.now(), title: refText, author: '', year: '', reviewer: getReviewerName() });
-      }
-      saveState();
-      e.target.reset();
-      document.getElementById('fEditId').value = '';
-      document.getElementById('newFindingModal').classList.add('hidden');
-      renderAll();
-      showToast(editId ? 'Temuan kritis diperbarui' : 'Temuan kritis disimpan');
     });
 
-    // Glosarium
-    document.getElementById('openNewGlossaryBtn')?.addEventListener('click', () => {
-      openGlossaryModal(null);
+    // Padanan Ushul Fiqh & Manthiq
+    document.getElementById('openNewPadananBtn')?.addEventListener('click', () => {
+      openPadananModal(null);
     });
-    document.getElementById('newGlossaryForm')?.addEventListener('submit', (e) => {
+    document.getElementById('newPadananForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const p = getActiveProject();
       if (!p) return showToast('Buat proyek terlebih dahulu');
-      const editId = document.getElementById('gEditId').value;
-      p.glossary = p.glossary || [];
+      const editId = document.getElementById('pdEditId').value;
+      p.padanan = p.padanan || [];
       const payload = {
-        term: document.getElementById('gTerm').value.trim(),
-        context: document.getElementById('gContext').value.trim() || '-',
-        technical: document.getElementById('gTechnical').value.trim() || '-',
-        status: document.getElementById('gStatus').value,
+        ushul: document.getElementById('pdUshul').value.trim(),
+        manthiq: document.getElementById('pdManthiq').value.trim() || '-',
+        desc: document.getElementById('pdDesc').value.trim() || '-',
+        status: document.getElementById('pdStatus').value,
         reviewer: getReviewerName()
       };
       if (editId) {
-        const idx = p.glossary.findIndex(g => g.id === editId);
-        if (idx !== -1) p.glossary[idx] = { ...p.glossary[idx], ...payload };
+        const idx = p.padanan.findIndex(pd => pd.id === editId);
+        if (idx !== -1) p.padanan[idx] = { ...p.padanan[idx], ...payload };
       } else {
-        p.glossary.push({ id: 'g-' + Date.now(), ...payload });
+        p.padanan.unshift({ id: 'pd-' + Date.now(), ...payload });
       }
       saveState();
       e.target.reset();
-      document.getElementById('gEditId').value = '';
-      document.getElementById('newGlossaryModal').classList.add('hidden');
+      document.getElementById('pdEditId').value = '';
+      document.getElementById('newPadananModal').classList.add('hidden');
       renderAll();
-      showToast(editId ? 'Istilah glosarium diperbarui' : 'Istilah glosarium disimpan');
+      showToast(editId ? 'Padanan diperbarui' : 'Padanan berhasil disimpan');
+    });
+
+    // Padanan - Tanya Istilah Sendiri dengan AI
+    document.getElementById('quickAskPadananForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const p = getActiveProject();
+      if (!p) return showToast('Buat proyek terlebih dahulu');
+      const input = document.getElementById('quickAskPadananInput');
+      const btn = document.getElementById('quickAskPadananBtn');
+      const term = input.value.trim();
+      if (!term) return;
+
+      btn.disabled = true;
+      const oldText = btn.textContent;
+      btn.textContent = 'Mencari...';
+      try {
+        const prompt = `Berikan padanan istilah antara ilmu Ushul Fiqh dan ilmu Manthiq untuk istilah berikut dalam bahasa Indonesia yang ringkas dan ilmiah, dengan format tepat satu baris (tanpa nomor/bullet): ISTILAH_USHUL_FIQH | PADANAN_MANTHIQ | Penjelasan Singkat (titik temu & perbedaan).\n\nISTILAH: ${term}`;
+        const res = await fetch('/.netlify/functions/gemini', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Gagal menghubungi server AI.');
+        const reply = String(data.reply || '').trim();
+        const line = reply.split('\n').find(l => l.includes('|')) || '';
+        const parts = line ? line.split('|').map(s => s.trim()) : [term, '-', reply];
+        p.padanan = p.padanan || [];
+        p.padanan.unshift({
+          id: 'pd-' + Date.now(),
+          ushul: parts[0] || term,
+          manthiq: parts[1] || '-',
+          desc: parts[2] || '-',
+          status: 'Sementara',
+          reviewer: getReviewerName()
+        });
+        saveState();
+        input.value = '';
+        renderAll();
+        showToast(`Padanan "${parts[0] || term}" berhasil dijelaskan & disimpan!`);
+      } catch (err) {
+        showToast(err.message || 'Gagal menghubungi AI');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
     });
 
     // Daftar Pustaka
@@ -1842,8 +2043,8 @@
     document.getElementById('findingsStatusFilter')?.addEventListener('change', renderFindings);
     document.getElementById('glossarySearchInput')?.addEventListener('input', renderGlossary);
     document.getElementById('glossaryStatusFilter')?.addEventListener('change', renderGlossary);
-
-    // Export Buttons
+    document.getElementById('padananSearchInput')?.addEventListener('input', renderPadanan);
+    document.getElementById('padananStatusFilter')?.addEventListener('change', renderPadanan);
     document.getElementById('printReportBtn')?.addEventListener('click', () => window.print());
     document.getElementById('downloadMarkdownBtn')?.addEventListener('click', downloadMarkdownReport);
     document.getElementById('downloadWordBtn')?.addEventListener('click', downloadWordReport);
