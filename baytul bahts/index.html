@@ -135,14 +135,14 @@
       <button type="button" data-view="structure" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>🧭</span><span>Struktur &amp; Konteks</span>
       </button>
-      <button type="button" data-view="checklist" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
-        <span>✅</span><span>Checklist 12 Tahap</span>
-      </button>
       <button type="button" data-view="findings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>⚠️</span><span>Kompendium Temuan</span>
       </button>
       <button type="button" data-view="glossary" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>📖</span><span>Glosarium Analitis</span>
+      </button>
+      <button type="button" data-view="checklist" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
+        <span>✅</span><span>Checklist 12 Tahap</span>
       </button>
       <button type="button" data-view="references" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-rose-100 hover:bg-white/10">
         <span>📚</span><span>Daftar Pustaka</span>
@@ -1260,14 +1260,14 @@
             <tbody class="divide-y divide-warmBorder">
               ${items.map((r, i) => `
                 <tr class="hover:bg-ivoryBg/60">
-                  <td class="px-4 py-3.5 font-semibold text-emeraldDeep">${i + 1}</td>
-                  <td class="px-4 py-3.5 font-medium text-slate-800" dir="auto">
-                    <div>${escapeHtml(r.title)}</div>
-                    <div class="text-[11px] text-slate-400 font-normal mt-0.5">Oleh: ${escapeHtml(r.reviewer || 'Penelaah')}</div>
+                  <td class="px-4 py-3.5 font-semibold text-emeraldDeep align-top">${i + 1}</td>
+                  <td class="px-4 py-3.5 font-medium text-slate-800 align-top" dir="auto">
+                    <div class="ai-formatted leading-relaxed text-slate-700">${formatAiMarkdown(r.title)}</div>
+                    <div class="text-[11px] text-slate-400 font-normal mt-1.5">Oleh: ${escapeHtml(r.reviewer || 'Penelaah')}</div>
                   </td>
-                  <td class="px-4 py-3.5 text-slate-600">${escapeHtml(r.author || '-')}</td>
-                  <td class="px-4 py-3.5 text-slate-600">${escapeHtml(r.year || '-')}</td>
-                  <td class="px-4 py-3.5 text-center">
+                  <td class="px-4 py-3.5 text-slate-600 align-top">${escapeHtml(r.author || '-')}</td>
+                  <td class="px-4 py-3.5 text-slate-600 align-top">${escapeHtml(r.year || '-')}</td>
+                  <td class="px-4 py-3.5 text-center align-top">
                     <button type="button" data-del-ref="${r.id}" class="del-ref-btn text-xs text-rose-600 hover:text-rose-800 font-medium">Hapus</button>
                   </td>
                 </tr>
@@ -1298,6 +1298,8 @@
         const d = p.stages && p.stages[st.id];
         return d && (String(d.note || '').trim() !== '' || d.status === 'Terverifikasi');
       });
+      let secNo = 1;
+      const toRoman = (num) => ['I', 'II', 'III', 'IV', 'V'][num - 1] || num;
       box.innerHTML = `
         <div class="border-b-2 border-emeraldDeep pb-4">
           <div class="text-xs uppercase tracking-widest text-goldAccent font-bold">Laporan Telaah Kritis SRW-12</div>
@@ -1306,7 +1308,7 @@
         </div>
         ${structures.length > 0 ? `
         <div>
-          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">I. Analisis Struktur &amp; Konteks (Tahap 05)</h4>
+          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${toRoman(secNo++)}. Analisis Struktur &amp; Konteks (Tahap 05)</h4>
           <div class="space-y-3 text-xs">
             ${structures.map((s, i) => `
               <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
@@ -1317,7 +1319,32 @@
           </div>
         </div>` : ''}
         <div>
-          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${structures.length > 0 ? 'II' : 'I'}. Ringkasan Checklist SRW-12 (${filledStages.length}/12 Terisi)</h4>
+          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${toRoman(secNo++)}. Kompendium Temuan Kritis (${(p.findings || []).length})</h4>
+          <div class="space-y-3 text-xs">
+            ${(p.findings || []).length === 0 ? '<p class="text-slate-500">Belum ada temuan kritis tercatat.</p>' : (p.findings || []).map((f, i) => `
+              <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
+                <div class="font-semibold text-emeraldDeep mb-1">${i + 1}. ${escapeHtml(f.location || '-')} [${escapeHtml(f.status)}]</div>
+                <div class="mt-1 ai-formatted" dir="auto"><strong>Kekeliruan:</strong> ${formatAiMarkdown(f.issue)}</div>
+                <div class="mt-1" dir="auto"><strong>Pelurusan:</strong> ${escapeHtml(f.correction || '-')}</div>
+                <div class="mt-1" dir="auto"><strong>Rujukan:</strong> ${escapeHtml(f.reference || '-')}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div>
+          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${toRoman(secNo++)}. Glosarium Analitis (${(p.glossary || []).length})</h4>
+          <div class="space-y-2 text-xs">
+            ${(p.glossary || []).length === 0 ? '<p class="text-slate-500">Belum ada entri glosarium tercatat.</p>' : (p.glossary || []).map((g, i) => `
+              <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
+                <div class="font-semibold text-emeraldDeep" dir="auto">${i + 1}. ${escapeHtml(g.term)} [${escapeHtml(g.status || 'Sementara')}]</div>
+                <div class="mt-1" dir="auto"><strong>Makna Kontekstual:</strong> ${escapeHtml(g.context || '-')}</div>
+                <div class="mt-1" dir="auto"><strong>Definisi Teknis:</strong> ${escapeHtml(g.technical || '-')}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div>
+          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${toRoman(secNo++)}. Ringkasan Checklist SRW-12 (${filledStages.length}/12 Terisi)</h4>
           <div class="space-y-2 text-xs">
             ${filledStages.length === 0 ? '<p class="text-slate-500">Belum ada catatan pada Checklist 12 Tahap.</p>' : filledStages.map(st => {
               const d = p.stages[st.id];
@@ -1331,37 +1358,12 @@
           </div>
         </div>
         <div>
-          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${structures.length > 0 ? 'III' : 'II'}. Kompendium Temuan Kritis (${(p.findings || []).length})</h4>
-          <div class="space-y-3 text-xs">
-            ${(p.findings || []).length === 0 ? '<p class="text-slate-500">Belum ada temuan kritis tercatat.</p>' : (p.findings || []).map((f, i) => `
-              <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
-                <div class="font-semibold text-emeraldDeep mb-1">${i + 1}. ${escapeHtml(f.location || '-')} [${escapeHtml(f.status)}]</div>
-                <div class="mt-1 ai-formatted" dir="auto"><strong>Kekeliruan:</strong> ${formatAiMarkdown(f.issue)}</div>
-                <div class="mt-1" dir="auto"><strong>Pelurusan:</strong> ${escapeHtml(f.correction || '-')}</div>
-                <div class="mt-1" dir="auto"><strong>Rujukan:</strong> ${escapeHtml(f.reference || '-')}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        <div>
-          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${structures.length > 0 ? 'IV' : 'III'}. Glosarium Analitis (${(p.glossary || []).length})</h4>
-          <div class="space-y-2 text-xs">
-            ${(p.glossary || []).length === 0 ? '<p class="text-slate-500">Belum ada entri glosarium tercatat.</p>' : (p.glossary || []).map((g, i) => `
-              <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
-                <div class="font-semibold text-emeraldDeep" dir="auto">${i + 1}. ${escapeHtml(g.term)} [${escapeHtml(g.status || 'Sementara')}]</div>
-                <div class="mt-1" dir="auto"><strong>Makna Kontekstual:</strong> ${escapeHtml(g.context || '-')}</div>
-                <div class="mt-1" dir="auto"><strong>Definisi Teknis:</strong> ${escapeHtml(g.technical || '-')}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        <div>
-          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${structures.length > 0 ? 'V' : 'IV'}. Daftar Pustaka (${(p.references || []).length})</h4>
+          <h4 class="font-serif font-bold text-base text-emeraldDeep mb-2">${toRoman(secNo++)}. Daftar Pustaka (${(p.references || []).length})</h4>
           <div class="space-y-2 text-xs">
             ${(p.references || []).length === 0 ? '<p class="text-slate-500">Belum ada daftar pustaka tercatat.</p>' : (p.references || []).map((r, i) => `
               <div class="p-3 rounded-xl bg-ivoryBg border border-warmBorder">
-                <div class="font-semibold text-emeraldDeep" dir="auto">${i + 1}. ${escapeHtml(r.title)}</div>
-                <div class="mt-0.5 text-slate-600">${escapeHtml(r.author || '-')} ${r.year ? `(${escapeHtml(r.year)})` : ''}</div>
+                <div class="font-semibold text-emeraldDeep mb-1">${i + 1}. ${escapeHtml(r.author || '-')} ${r.year ? `(${escapeHtml(r.year)})` : ''}</div>
+                <div class="ai-formatted leading-relaxed text-slate-700" dir="auto">${formatAiMarkdown(r.title)}</div>
               </div>
             `).join('')}
           </div>
@@ -1426,6 +1428,14 @@
           md += `\n### Analisis #${i + 1} (${s.date || '-'})\n${s.content}\n`;
         });
       }
+      md += `\n## Kompendium Temuan Kritis\n`;
+      (p.findings || []).forEach((f, i) => {
+        md += `\n### ${i + 1}. ${f.location || '-'} [${f.status}]\n- **Kekeliruan:** ${f.issue}\n- **Pelurusan:** ${f.correction || '-'}\n- **Rujukan:** ${f.reference || '-'}\n- **Oleh:** ${f.reviewer || '-'}\n`;
+      });
+      md += `\n## Glosarium Analitis\n`;
+      (p.glossary || []).forEach(g => {
+        md += `- **${g.term}**: ${g.context} *(Teknis: ${g.technical})*\n`;
+      });
       md += `\n## Ringkasan Checklist SRW-12\n`;
       const filledStages = SRW12_STAGES.filter(st => {
         const d = p.stages && p.stages[st.id];
@@ -1439,20 +1449,12 @@
           md += `\n### Tahap ${st.code}: ${st.title} [${d.status || 'Draf'}]\n${d.note || '-'}\n`;
         });
       }
-      md += `\n## Kompendium Temuan Kritis\n`;
-      (p.findings || []).forEach((f, i) => {
-        md += `\n### ${i + 1}. ${f.location || '-'} [${f.status}]\n- **Kekeliruan:** ${f.issue}\n- **Pelurusan:** ${f.correction || '-'}\n- **Rujukan:** ${f.reference || '-'}\n- **Oleh:** ${f.reviewer || '-'}\n`;
-      });
-      md += `\n## Glosarium Analitis\n`;
-      (p.glossary || []).forEach(g => {
-        md += `- **${g.term}**: ${g.context} *(Teknis: ${g.technical})*\n`;
-      });
       md += `\n## Daftar Pustaka\n`;
       if ((p.references || []).length === 0) {
         md += `\nBelum ada daftar pustaka tercatat.\n`;
       } else {
         (p.references || []).forEach((r, i) => {
-          md += `${i + 1}. ${r.title}${r.author ? ` — ${r.author}` : ''}${r.year ? ` (${r.year})` : ''}\n`;
+          md += `\n### ${i + 1}. ${r.author || '-'} ${r.year ? `(${r.year})` : ''}\n${r.title}\n`;
         });
       }
       const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
