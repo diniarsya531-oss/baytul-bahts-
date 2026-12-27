@@ -1667,7 +1667,7 @@
         structure: 'Lakukan analisis struktur & konteks (Tahap 05 SRW-12): identifikasi tema utama, gagasan pokok, dan alur argumen dari teks berikut dalam bahasa Indonesia yang rapi.',
         critical: 'Lakukan Analisis Kritis & Ejaan (Tahap 06 SRW-12) terhadap teks berikut dengan format per baris (tanpa nomor/bullet): LOKASI | Kekeliruan atau Kutipan | Pelurusan Ilmiah | Rujukan Primer.',
         glossary: 'Susun Glosarium Analitis (Tahap 07 SRW-12) dari teks berikut dengan format per baris (tanpa nomor/bullet): ISTILAH | Makna Kontekstual | Definisi Teknis Baku.',
-        padanan: 'Identifikasi istilah-istilah penting dari teks berikut lalu berikan padanannya antara ilmu Ushul Fiqh dan ilmu Manthiq (Tahap 08 SRW-12) dengan format per baris (tanpa nomor/bullet): ISTILAH_USHUL_FIQH | PADANAN_MANTHIQ | Penjelasan Singkat (titik temu & perbedaan).',
+        padanan: 'Identifikasi istilah-istilah penting dari teks berikut lalu carikan padanannya dalam ilmu Ushul Fiqh dan ilmu Manthiq (Tahap 08 SRW-12). Format WAJIB 4 kolom per baris (tanpa nomor/bullet): ISTILAH_ASAL | PADANAN_USHUL_FIQH | PADANAN_MANTHIQ | Penjelasan Singkat (titik temu & perbedaan). Jangan mengulang ISTILAH_ASAL di kolom PADANAN_USHUL_FIQH.',
         compare: 'Lakukan Analisis Rujukan Lintas Kalangan (Tahap 09 SRW-12): sebutkan rujukan primer atau sudut pandang ilmiah pembanding yang relevan untuk teks berikut.'
       };
 
@@ -2055,12 +2055,13 @@
         lines.forEach((line, idx) => {
           const parts = line.split('|').map(s => s.trim());
           if (parts[0]) {
+            const hasFour = parts.length >= 4;
             p.padanan.unshift({
               id: 'pd-' + Date.now() + '-' + idx,
               term: parts[0],
-              ushul: parts[0],
-              manthiq: parts[1] || '-',
-              desc: parts[2] || '-',
+              ushul: hasFour ? (parts[1] || '-') : (parts[0] || '-'),
+              manthiq: hasFour ? (parts[2] || '-') : (parts[1] || '-'),
+              desc: hasFour ? (parts[3] || '-') : (parts[2] || '-'),
               status: 'Sementara',
               reviewer: getReviewerName()
             });
